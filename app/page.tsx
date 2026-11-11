@@ -1,32 +1,14 @@
 import Link from "next/link";
 import NewsGrid from "@/components/NewsGrid";
 import AreaOfFocus from "./AreaOfFocus";
+import HomeHero from "./HomeHero";
 import { conventionNews } from "@/lib/data/conventionNews";
 import styles from "./Home.module.css";
 
 export default function Home() {
   return (
     <>
-      <section className={styles.heroSection}>
-        <div className={styles.heroOverlay} />
-        <div className={styles.heroCenterTitle}>
-          <h1>United Chinese Americans</h1>
-        </div>
-        <div className={styles.heroBottomContent}>
-          <p>UCA is a 501 C3 nonprofit organization. EIN 82-1111498</p>
-          <div className={styles.heroBtnGroup}>
-            <Link href="/about" className={styles.heroBtn}>
-              Learn more
-            </Link>
-            <Link href="/join" className={`${styles.heroBtn} ${styles.heroBtnSecondary}`}>
-              Join us
-            </Link>
-            <Link href="/donate" className={`${styles.heroBtn} ${styles.heroBtnDonate}`}>
-              Donate
-            </Link>
-          </div>
-        </div>
-      </section>
+      <HomeHero />
 
       <section className={styles.missionSection}>
         <div className={styles.missionContainer}>

@@ -1,0 +1,119 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import Link from "next/link";
+import styles from "./Home.module.css";
+
+type Slide = {
+  src: string;
+  /** "cover" fills the hero; "contain" shows the whole image over a blurred copy of itself. */
+  fit: "cover" | "contain";
+  /** Whether to show the centered "United Chinese Americans" title over this slide. */
+  showTitle: boolean;
+};
+
+const SLIDES: Slide[] = [
+  {
+    src: "https://storage.googleapis.com/objects.ucausa.org/index/covor1.png",
+    fit: "cover",
+    showTitle: true,
+  },
+  {
+    src: "/assets/veterans_UCA.png",
+    fit: "contain",
+    showTitle: false,
+  },
+];
+
+const INTERVAL_MS = 5000;
+const TRANSITION_MS = 800;
+
+export default function HomeHero() {
+  // The track holds every slide plus a copy of the first one at the end.
+  // Sliding onto that copy and then snapping back to 0 (without animation)
+  // makes the loop always move in the same direction.
+  const [index, setIndex] = useState(0);
+  const [animate, setAnimate] = useState(true);
+
+  useEffect(() => {
+    const id = setInterval(() => setIndex((i) => i + 1), INTERVAL_MS);
+    return () => clearInterval(id);
+  }, []);
+
+  useEffect(() => {
+    if (index < SLIDES.length) return;
+    const id = setTimeout(() => {
+      setAnimate(false);
+      setIndex(0);
+    }, TRANSITION_MS);
+    return () => clearTimeout(id);
+  }, [index]);
+
+  useEffect(() => {
+    if (animate) return;
+    // Wait for the snap to paint before turning the transition back on.
+    let inner = 0;
+    const outer = requestAnimationFrame(() => {
+      inner = requestAnimationFrame(() => setAnimate(true));
+    });
+    return () => {
+      cancelAnimationFrame(outer);
+      cancelAnimationFrame(inner);
+    };
+  }, [animate]);
+
+  const active = SLIDES[index % SLIDES.length];
+  const trackSlides = [...SLIDES, SLIDES[0]];
+
+  return (
+    <section className={styles.heroSection}>
+      <div
+        className={styles.heroTrack}
+        style={{
+          transform: `translateX(-${index * 100}%)`,
+          transition: animate ? `transform ${TRANSITION_MS}ms ease-in-out` : "none",
+        }}
+        aria-hidden="true"
+      >
+        {trackSlides.map((slide, i) => (
+          <div key={i} className={styles.heroSlide}>
+            {slide.fit === "contain" && (
+              <div
+                className={styles.heroSlideBackdrop}
+                style={{ backgroundImage: `url('${slide.src}')` }}
+              />
+            )}
+            <div
+              className={
+                slide.fit === "contain" ? styles.heroSlideContain : styles.heroSlideCover
+              }
+              style={{ backgroundImage: `url('${slide.src}')` }}
+            />
+          </div>
+        ))}
+      </div>
+      <div
+        className={`${styles.heroOverlay} ${active.showTitle ? "" : styles.heroOverlayLight}`}
+      />
+      <div
+        className={`${styles.heroCenterTitle} ${active.showTitle ? "" : styles.heroCenterTitleHidden}`}
+      >
+        <h1>United Chinese Americans</h1>
+      </div>
+      <div className={styles.heroBottomContent}>
+        <p>UCA is a 501 C3 nonprofit organization. EIN 82-1111498</p>
+        <div className={styles.heroBtnGroup}>
+          <Link href="/about" className={styles.heroBtn}>
+            Learn more
+          </Link>
+          <Link href="/join" className={`${styles.heroBtn} ${styles.heroBtnSecondary}`}>
+            Join us
+          </Link>
+          <Link href="/donate" className={`${styles.heroBtn} ${styles.heroBtnDonate}`}>
+            Donate
+          </Link>
+        </div>
+      </div>
+    </section>
+  );
+}
