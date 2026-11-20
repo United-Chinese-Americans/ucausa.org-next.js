@@ -23,7 +23,7 @@ export const chapters: Record<string, Chapter> = {
   CT: { name: "UCA CT" },
   IA: { name: "UCA IA" },
   IL: { name: "UCA IL", url: "https://ucailexecutive.wixsite.com/ucail" },
-  MA: { name: "UCA MA" },
+  MA: { name: "UCA MA", url: "https://ma.ucausa.org" },
   NJ: { name: "UCA NJ" },
   CA: { name: "UCA SF" },
   NV: { name: "UCA Vegas" },
