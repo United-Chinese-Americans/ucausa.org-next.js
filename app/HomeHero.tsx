@@ -19,7 +19,7 @@ const SLIDES: Slide[] = [
     showTitle: true,
   },
   {
-    src: "/assets/veterans_UCA.png",
+    src: "/assets/thanksgiving_UCA.jpg",
     fit: "contain",
     showTitle: false,
   },

@@ -1,0 +1,43 @@
+/* Page-scoped palette from the original pickleball design.
+   Used in page.tsx via Tailwind's CSS-variable shorthand, e.g. bg-(--pk-primary). */
+.page {
+  --pk-primary: #b00074;
+  --pk-primary-dim: #9b0066;
+  --pk-primary-container: #ff6bb9;
+  --pk-primary-fixed-dim: #fe4bb1;
+  --pk-on-primary: #ffeff3;
+  --pk-on-primary-container: #4a002e;
+
+  --pk-secondary: #4d53a9;
+  --pk-secondary-dim: #40469c;
+  --pk-on-secondary: #f3f1ff;
+
+  --pk-tertiary: #4e6300;
+  --pk-tertiary-container: #cafd00;
+  --pk-tertiary-fixed: #cafd00;
+  --pk-on-tertiary: #e1ff88;
+  --pk-on-tertiary-container: #4a5e00;
+
+  --pk-surface: #f5f6f7;
+  --pk-surface-container-low: #eff1f2;
+  --pk-surface-container-highest: #dadddf;
+  --pk-inverse-surface: #0c0f10;
+  --pk-on-surface: #2c2f30;
+  --pk-on-surface-variant: #595c5d;
+  --pk-outline-variant: #abadae;
+
+  font-family: var(--font-pk-body), sans-serif;
+}
+
+.page ::selection {
+  background: var(--pk-primary-container);
+  color: var(--pk-on-primary-container);
+}
+
+.headline {
+  font-family: var(--font-pk-headline), sans-serif;
+}
+
+.iconFilled {
+  font-variation-settings: "FILL" 1;
+}

@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+
+<html class="scroll-smooth" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;700;800;900&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "primary-fixed": "#ff6bb9",
+                    "inverse-primary": "#fe4bb1",
+                    "primary-fixed-dim": "#fe4bb1",
+                    "secondary-fixed": "#ccceff",
+                    "on-tertiary": "#e1ff88",
+                    "primary-container": "#ff6bb9",
+                    "error-container": "#f74b6d",
+                    "on-primary-fixed": "#000000",
+                    "on-secondary-fixed": "#23297f",
+                    "surface-tint": "#b00074",
+                    "on-tertiary-container": "#4a5e00",
+                    "secondary-container": "#ccceff",
+                    "inverse-on-surface": "#9b9d9e",
+                    "on-background": "#2c2f30",
+                    "inverse-surface": "#0c0f10",
+                    "surface-dim": "#d1d5d7",
+                    "outline": "#757778",
+                    "surface-container-lowest": "#ffffff",
+                    "on-secondary": "#f3f1ff",
+                    "on-primary": "#ffeff3",
+                    "tertiary-fixed": "#cafd00",
+                    "on-surface-variant": "#595c5d",
+                    "surface": "#f5f6f7",
+                    "error-dim": "#a70138",
+                    "surface-container-highest": "#dadddf",
+                    "tertiary-dim": "#435600",
+                    "surface-container-low": "#eff1f2",
+                    "tertiary": "#4e6300",
+                    "surface-variant": "#dadddf",
+                    "on-secondary-container": "#383e93",
+                    "error": "#b41340",
+                    "tertiary-container": "#cafd00",
+                    "secondary": "#4d53a9",
+                    "on-primary-fixed-variant": "#5b003a",
+                    "on-surface": "#2c2f30",
+                    "on-error-container": "#510017",
+                    "on-secondary-fixed-variant": "#41479d",
+                    "secondary-fixed-dim": "#bbbfff",
+                    "tertiary-fixed-dim": "#beee00",
+                    "on-tertiary-fixed": "#3a4a00",
+                    "primary-dim": "#9b0066",
+                    "primary": "#b00074",
+                    "surface-container": "#e6e8ea",
+                    "on-primary-container": "#4a002e",
+                    "background": "#f5f6f7",
+                    "secondary-dim": "#40469c",
+                    "surface-container-high": "#e0e3e4",
+                    "on-tertiary-fixed-variant": "#526900",
+                    "surface-bright": "#f5f6f7",
+                    "outline-variant": "#abadae",
+                    "on-error": "#ffefef"
+            },
+            "borderRadius": {
+                    "DEFAULT": "1rem",
+                    "lg": "2rem",
+                    "xl": "3rem",
+                    "full": "9999px"
+            },
+            "fontFamily": {
+                    "headline": ["Lexend"],
+                    "body": ["Plus Jakarta Sans"],
+                    "label": ["Plus Jakarta Sans"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .kinetic-glass {
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface font-body selection:bg-primary-container selection:text-on-primary-container">
+<!-- TopNavBar -->
+<nav class="fixed top-0 w-full z-50 bg-white/70 dark:bg-slate-900/70 backdrop-blur-xl">
+<div class="flex justify-between items-center w-full px-8 py-4 max-w-screen-2xl mx-auto">
+<div class="text-2xl font-black text-slate-800 dark:text-slate-100 italic font-lexend tracking-tight">
+                Kinetic Court x UCA
+            </div>
+<div class="hidden md:flex items-center gap-8">
+<a class="text-slate-600 dark:text-slate-400 font-medium hover:text-pink-500 transition-colors duration-300" href="#">Events</a>
+<a class="text-slate-600 dark:text-slate-400 font-medium hover:text-pink-500 transition-colors duration-300" href="#">Schedule</a>
+<a class="text-slate-600 dark:text-slate-400 font-medium hover:text-pink-500 transition-colors duration-300" href="#">Standings</a>
+<a class="text-slate-600 dark:text-slate-400 font-medium hover:text-pink-500 transition-colors duration-300" href="#">Gallery</a>
+<a class="text-slate-600 dark:text-slate-400 font-medium hover:text-pink-500 transition-colors duration-300" href="#">Community</a>
+</div>
+<div class="flex items-center gap-6">
+<button class="bg-tertiary-container text-on-tertiary-container px-6 py-2.5 rounded-full font-bold scale-95 active:opacity-80 transition-all hover:brightness-105">
+                    Register Now
+                </button>
+<div class="w-10 h-10 rounded-full bg-surface-container-highest overflow-hidden border-2 border-primary">
+<img alt="UCA Profile Avatar" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCzMmv5hiydIIsxe-qNIcflhrCyebyl5oM3Upe4HPvtkTA256oJ0l3Ee7atR0-sfoDO-cNjLfMlJFdvLzWiyLSaR1L7DmJAC_x2HSDx_HTyZUtCwzr-SAuFKC74riWzdfOG5vaABBbPZMBoDeK6h7XNsHB4_wNgx1fkz7NCsULVikCHuyXRDyuQB8MlcgYf0W6WEigBviY9ltNVQWCZ0t9Eu8yudjLYYzYRuNj9BCRhLX67g0IVkYVUBMRIY_TPEUvojXiUNph_qus"/>
+</div>
+</div>
+</div>
+</nav>
+<main class="pt-20">
+<!-- Hero Section -->
+<section class="relative min-h-[921px] flex items-center overflow-hidden">
+<div class="absolute inset-0 z-0">
+<div class="absolute inset-0 bg-gradient-to-br from-primary/20 via-transparent to-secondary/30 z-10"></div>
+<img class="w-full h-full object-cover object-center" data-alt="dynamic action shot of a professional pickleball match with players mid-swing on a modern blue and green court, cinematic lighting and vibrant energy" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBoprcdbr44KLMc2rhjWoQxasY4tZXYXiRiD5jP79BdfxX2ZZiFcoJ0ut7yBZUD53SWEfoJDVy-o_ydhKPq3c70Ak4LGtl8mD8XDeOR3vnRqGm9LoWIsGIjS14jCOa8PwBHQjogj-YRxO789aAGYdJFO6KWAba4wRugE5fcJPShlK6W1StmvjoIo4TnREbpDNDRjAO9i50_DwFRkms891VC8x09vkPwWi29vvO0F_9adX8PKBz-K9hur1uMvBKJGpTKa2_l6hD_rj8"/>
+</div>
+<div class="relative z-20 max-w-screen-2xl mx-auto px-8 w-full">
+<div class="max-w-4xl space-y-6">
+<span class="inline-block px-4 py-1.5 bg-tertiary-container text-on-tertiary-container rounded-full font-bold text-sm tracking-widest uppercase">Official League Launch</span>
+<h1 class="text-7xl md:text-9xl font-headline font-black text-on-background leading-[0.9] tracking-tighter">
+                        UCA NATIONAL <br/>
+<span class="text-primary italic">PICKLEBALL</span> <br/>
+                        LEAGUE
+                    </h1>
+<p class="text-xl md:text-2xl text-on-surface-variant max-w-2xl font-medium leading-relaxed">
+                        Redefining competitive play through community integration and youth development. Join the premier circuit of the United Chinese Americans.
+                    </p>
+<div class="flex flex-wrap gap-4 pt-4">
+<button class="px-8 py-4 bg-primary text-on-primary rounded-lg font-bold text-lg hover:bg-primary-dim transition-all flex items-center gap-2">
+                            Join the League <span class="material-symbols-outlined">arrow_forward</span>
+</button>
+<button class="px-8 py-4 bg-white/20 backdrop-blur-md text-on-background border border-white/30 rounded-lg font-bold text-lg hover:bg-white/30 transition-all">
+                            View Schedule
+                        </button>
+</div>
+</div>
+</div>
+</section>
+<!-- Mission Bento Grid -->
+<section class="py-24 px-8 max-w-screen-2xl mx-auto">
+<div class="mb-16">
+<h2 class="text-5xl font-headline font-extrabold text-secondary mb-4">Our Mission</h2>
+<p class="text-on-surface-variant text-xl">The backbone of UCA's sporting excellence.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-12 gap-6">
+<div class="md:col-span-8 p-10 bg-secondary text-on-secondary rounded-xl relative overflow-hidden group">
+<span class="material-symbols-outlined text-6xl text-tertiary-container mb-6">architecture</span>
+<h3 class="text-3xl font-headline font-bold mb-4">Establish Professional Structure</h3>
+<p class="text-lg opacity-90 max-w-xl">Creating a robust framework for competitive pickleball across all UCA regions, ensuring standardized play and professional officiating for all members.</p>
+<div class="absolute -right-10 -bottom-10 opacity-10 group-hover:scale-110 transition-transform duration-700">
+<span class="material-symbols-outlined text-[200px]" style="font-variation-settings: 'FILL' 1;">architecture</span>
+</div>
+</div>
+<div class="md:col-span-4 p-10 bg-primary-container text-on-primary-container rounded-xl">
+<span class="material-symbols-outlined text-5xl mb-6">workspace_premium</span>
+<h3 class="text-2xl font-headline font-bold mb-4">Annual Tournament</h3>
+<p class="font-medium">The pinnacle of our season, crowning national champions through elite competition.</p>
+</div>
+<div class="md:col-span-4 p-10 bg-surface-container-highest rounded-xl border-l-8 border-tertiary">
+<span class="material-symbols-outlined text-5xl text-tertiary mb-6">diversity_3</span>
+<h3 class="text-2xl font-headline font-bold mb-4">Integration</h3>
+<p class="text-on-surface-variant">Connecting local communities through the fastest growing sport in America.</p>
+</div>
+<div class="md:col-span-4 p-10 bg-surface-container-low rounded-xl">
+<span class="material-symbols-outlined text-5xl text-primary mb-6">public</span>
+<h3 class="text-2xl font-headline font-bold mb-4">Global Exchange</h3>
+<p class="text-on-surface-variant">Fostering US-China cultural ties through athletic sportsmanship and shared play.</p>
+</div>
+<div class="md:col-span-4 p-10 bg-inverse-surface text-tertiary-fixed rounded-xl flex flex-col justify-between">
+<div>
+<span class="material-symbols-outlined text-5xl mb-6">child_care</span>
+<h3 class="text-2xl font-headline font-bold mb-4">Nurture Youth</h3>
+</div>
+<p class="text-white/80">Building the next generation of champions with focused clinics and mentorship programs.</p>
+</div>
+</div>
+</section>
+<!-- Milestones Dynamic Timeline -->
+<section class="py-24 bg-surface-container-low">
+<div class="max-w-screen-2xl mx-auto px-8">
+<h2 class="text-5xl font-headline font-extrabold text-on-background mb-16 text-center italic">The Road to Glory</h2>
+<div class="relative">
+<!-- Progress Line -->
+<div class="hidden md:block absolute top-1/2 left-0 w-full h-1 bg-outline-variant -translate-y-1/2"></div>
+<div class="grid grid-cols-1 md:grid-cols-4 gap-8 relative z-10">
+<!-- Step 1 -->
+<div class="bg-white p-8 rounded-lg shadow-sm border-t-4 border-primary transform hover:-translate-y-2 transition-transform">
+<span class="text-primary font-black text-xl mb-2 block">06/2024</span>
+<h4 class="text-xl font-headline font-bold mb-3 text-secondary">Initiation Phase</h4>
+<p class="text-sm text-on-surface-variant">League formation and regional leadership recruitment starts across major hubs.</p>
+</div>
+<!-- Step 2 -->
+<div class="bg-white p-8 rounded-lg shadow-sm border-t-4 border-secondary transform hover:-translate-y-2 transition-transform">
+<span class="text-secondary font-black text-xl mb-2 block">09/2024</span>
+<h4 class="text-xl font-headline font-bold mb-3 text-secondary">Regional Opens</h4>
+<p class="text-sm text-on-surface-variant">Kickoff of local qualifying tournaments in 6 primary regions nationwide.</p>
+</div>
+<!-- Step 3 -->
+<div class="bg-white p-8 rounded-lg shadow-sm border-t-4 border-tertiary transform hover:-translate-y-2 transition-transform">
+<span class="text-tertiary font-black text-xl mb-2 block">01/2025</span>
+<h4 class="text-xl font-headline font-bold mb-3 text-secondary">National Ranking</h4>
+<p class="text-sm text-on-surface-variant">Consolidation of regional points and unveiling of the national bracket.</p>
+</div>
+<!-- Step 4 -->
+<div class="bg-white p-8 rounded-lg shadow-sm border-t-4 border-primary-fixed-dim transform hover:-translate-y-2 transition-transform">
+<span class="text-primary-fixed-dim font-black text-xl mb-2 block">06/2025</span>
+<h4 class="text-xl font-headline font-bold mb-3 text-secondary">Final Showdown</h4>
+<p class="text-sm text-on-surface-variant">The inaugural UCA National Championship Tournament event.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- League Format & Scoreboard -->
+<section class="py-24 px-8 max-w-screen-2xl mx-auto">
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+<div class="space-y-8">
+<h2 class="text-5xl font-headline font-extrabold text-on-background leading-tight">Elite League <br/> <span class="text-primary">Format</span></h2>
+<div class="space-y-6">
+<div class="flex gap-4 p-6 bg-white rounded-lg border-l-4 border-primary">
+<span class="material-symbols-outlined text-primary text-4xl">groups</span>
+<div>
+<h4 class="text-xl font-bold font-headline mb-1">6-Person Team Dynamic</h4>
+<p class="text-on-surface-variant">Each squad consists of 3 men and 3 women, ensuring total gender parity in competition.</p>
+</div>
+</div>
+<div class="flex gap-4 p-6 bg-white rounded-lg border-l-4 border-secondary">
+<span class="material-symbols-outlined text-secondary text-4xl">scoreboard</span>
+<div>
+<h4 class="text-xl font-bold font-headline mb-1">Advanced Scoring</h4>
+<p class="text-on-surface-variant">Match play includes Men's Doubles, Women's Doubles, and Mixed Doubles sets for total points.</p>
+</div>
+</div>
+</div>
+<div class="flex flex-col sm:flex-row gap-4 pt-4">
+<a class="inline-flex items-center justify-center gap-2 px-6 py-4 bg-secondary text-white rounded-lg font-bold hover:bg-secondary-dim transition-colors" href="#">
+<span class="material-symbols-outlined">download</span> Download Team Format Rules
+                        </a>
+<a class="inline-flex items-center justify-center gap-2 px-6 py-4 bg-tertiary-container text-on-tertiary-container rounded-lg font-bold hover:brightness-105 transition-colors" href="#">
+<span class="material-symbols-outlined">description</span> Download League Flyer
+                        </a>
+</div>
+</div>
+<div class="bg-inverse-surface rounded-xl p-8 text-white relative overflow-hidden">
+<div class="absolute top-0 right-0 p-4">
+<span class="px-3 py-1 bg-tertiary text-on-tertiary rounded-full text-xs font-black">LIVE PREVIEW</span>
+</div>
+<h3 class="text-2xl font-headline font-bold text-tertiary-fixed mb-8">Scoreboard Logic</h3>
+<div class="space-y-6">
+<div class="flex justify-between items-center py-4 border-b border-white/10">
+<div class="flex items-center gap-4">
+<div class="w-2 h-2 rounded-full bg-primary animate-pulse"></div>
+<span class="font-bold text-xl uppercase tracking-widest">Region A: West</span>
+</div>
+<span class="text-tertiary-fixed font-black text-2xl">42</span>
+</div>
+<div class="flex justify-between items-center py-4 border-b border-white/10 opacity-70">
+<div class="flex items-center gap-4">
+<div class="w-2 h-2 rounded-full bg-white/30"></div>
+<span class="font-bold text-xl uppercase tracking-widest">Region B: Central</span>
+</div>
+<span class="text-white font-black text-2xl">38</span>
+</div>
+<div class="flex justify-between items-center py-4">
+<div class="flex items-center gap-4">
+<div class="w-2 h-2 rounded-full bg-white/30"></div>
+<span class="font-bold text-xl uppercase tracking-widest">Region C: South</span>
+</div>
+<span class="text-white font-black text-2xl">35</span>
+</div>
+</div>
+<div class="mt-8 p-4 bg-white/5 rounded-lg border border-white/10">
+<p class="text-sm italic text-white/60">"Points are calculated based on aggregate set wins across all regional pairings."</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Regional Map Section -->
+<section class="py-24 bg-surface">
+<div class="max-w-screen-2xl mx-auto px-8">
+<div class="text-center mb-16">
+<h2 class="text-5xl font-headline font-extrabold text-secondary mb-4 italic">National Territory</h2>
+<p class="text-xl text-on-surface-variant">Explore the UCA Pickleball regional network across the United States.</p>
+</div>
+<div class="relative rounded-xl overflow-hidden shadow-2xl h-[600px]">
+<img class="w-full h-full object-cover" data-alt="stylized professional infographic map of the United States divided into colorful regions for a sports league, clean icons and modern typography" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD8wsSzVyDJL-SZS5WLdF2nPkeCU-e2jyOLnZFuNXG-ISIxqZEYFtfmMuQasnmuhC_5Zxcjm75Vl2BwBR5fXpHpf8RzE0Nm4hdJwm4aw_XxDFuKzsrm2A-0vM6wMbyQpfr7Uxu2q3FDQClk6bCLyZyLGOBGpX8nZ1ygFgHlMG9bqMoJ5dVRJM_Le5QKT7OoH3NAXBHRRJPDU1ByMrDYiJgCyLDWnoPZoL2ufZGuIV_PqtfZL0x43sE_kMfV5-Pkfy6iCd7TsKM4tWA"/>
+<div class="absolute inset-0 bg-gradient-to-t from-secondary/80 to-transparent pointer-events-none"></div>
+<div class="absolute bottom-10 left-10 text-white z-10 max-w-md">
+<h3 class="text-3xl font-headline font-black mb-2 uppercase italic tracking-tighter">Expanding to 15+ Cities</h3>
+<p class="text-on-secondary opacity-80">Our regional structure ensures local talent can compete at a national level through our verified qualifying hubs.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Contact & Reply Section -->
+<section class="py-24 px-8 max-w-screen-2xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-16">
+<div>
+<h2 class="text-5xl font-headline font-extrabold text-on-background mb-8 leading-tight">Get in the <span class="text-primary">Game</span></h2>
+<p class="text-xl text-on-surface-variant mb-12">Whether you're a player, a potential sponsor, or a local organizer, we want to hear from you.</p>
+<div class="space-y-8">
+<div class="flex items-center gap-6">
+<div class="w-14 h-14 rounded-full bg-primary-container flex items-center justify-center text-on-primary-container">
+<span class="material-symbols-outlined text-3xl">mail</span>
+</div>
+<div>
+<p class="text-sm font-bold uppercase tracking-widest text-primary">Email Us</p>
+<p class="text-xl font-headline font-bold">pickleball@uca-usa.org</p>
+</div>
+</div>
+<div class="flex items-center gap-6">
+<div class="w-14 h-14 rounded-full bg-tertiary-container flex items-center justify-center text-on-tertiary-container">
+<span class="material-symbols-outlined text-3xl">location_on</span>
+</div>
+<div>
+<p class="text-sm font-bold uppercase tracking-widest text-tertiary">Headquarters</p>
+<p class="text-xl font-headline font-bold">Washington D.C. Metropolitan Area</p>
+</div>
+</div>
+</div>
+</div>
+<div class="bg-white p-10 rounded-lg shadow-sm">
+<h3 class="text-3xl font-headline font-bold mb-8 text-secondary">Leave a Reply</h3>
+<form class="space-y-6">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<div class="space-y-2">
+<label class="text-sm font-bold uppercase tracking-widest text-on-surface-variant">Your Name</label>
+<input class="w-full bg-surface-container-high border-none rounded-md px-4 py-3 focus:ring-2 focus:ring-primary/20 transition-all" type="text"/>
+</div>
+<div class="space-y-2">
+<label class="text-sm font-bold uppercase tracking-widest text-on-surface-variant">Email Address</label>
+<input class="w-full bg-surface-container-high border-none rounded-md px-4 py-3 focus:ring-2 focus:ring-primary/20 transition-all" type="email"/>
+</div>
+</div>
+<div class="space-y-2">
+<label class="text-sm font-bold uppercase tracking-widest text-on-surface-variant">Your Message</label>
+<textarea class="w-full bg-surface-container-high border-none rounded-md px-4 py-3 focus:ring-2 focus:ring-primary/20 transition-all" rows="4"></textarea>
+</div>
+<button class="w-full py-4 bg-secondary text-white font-black uppercase tracking-widest rounded-lg hover:bg-secondary-dim transition-all scale-95 active:scale-90" type="submit">
+                        Send Message
+                    </button>
+</form>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-slate-900 dark:bg-black w-full mt-auto">
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8 px-12 py-16 w-full">
+<div class="space-y-6">
+<div class="text-xl font-bold text-white font-lexend">Kinetic Court x UCA</div>
+<p class="text-slate-400 font-plus-jakarta text-sm leading-relaxed max-w-xs">
+                    Empowering the Chinese American community through sports, unity, and excellence.
+                </p>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<div class="space-y-4">
+<h4 class="text-white font-bold font-plus-jakarta">Quick Links</h4>
+<ul class="space-y-2">
+<li><a class="text-slate-400 hover:text-lime-300 transition-colors text-sm" href="#">Contact Us</a></li>
+<li><a class="text-slate-400 hover:text-lime-300 transition-colors text-sm" href="#">Volunteer</a></li>
+<li><a class="text-slate-400 hover:text-lime-300 transition-colors text-sm" href="#">Sponsorships</a></li>
+</ul>
+</div>
+<div class="space-y-4">
+<h4 class="text-white font-bold font-plus-jakarta">Legal</h4>
+<ul class="space-y-2">
+<li><a class="text-slate-400 hover:text-lime-300 transition-colors text-sm" href="#">Privacy Policy</a></li>
+<li><a class="text-slate-400 hover:text-lime-300 transition-colors text-sm" href="#">Terms of Service</a></li>
+</ul>
+</div>
+</div>
+<div class="space-y-6">
+<h4 class="text-lime-400 font-bold font-plus-jakarta">Newsletter</h4>
+<div class="flex">
+<input class="bg-slate-800 border-none rounded-l-lg px-4 py-2 w-full text-white focus:ring-1 focus:ring-lime-400" placeholder="Enter your email" type="email"/>
+<button class="bg-lime-400 text-slate-900 px-4 py-2 rounded-r-lg font-bold">Join</button>
+</div>
+</div>
+</div>
+<div class="px-12 py-8 bg-slate-800 dark:bg-slate-900 border-t border-slate-700/30 text-center">
+<p class="text-slate-400 font-plus-jakarta text-sm">© 2024 United Chinese Americans (UCA). All Rights Reserved.</p>
+</div>
+</footer>
+</body></html>

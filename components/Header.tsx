@@ -41,7 +41,7 @@ const NAV_ITEMS: NavItem[] = [
         external: true,
       },
       { label: "WAVES – Youth Mental Health Collaborative", href: "https://ucawaves.org/", external: true },
-      { label: "UCA National Pickleball League", href: "#" },
+      { label: "UCA National Pickleball League", href: "/program/pickleball" },
     ],
   },
   {
