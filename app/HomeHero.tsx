@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import styles from "./Home.module.css";
+import HeroPopup from "./HeroPopup";
 
 type Slide = {
   src: string;
@@ -10,18 +11,18 @@ type Slide = {
   fit: "cover" | "contain";
   /** Whether to show the centered "United Chinese Americans" title over this slide. */
   showTitle: boolean;
+  /** Images to show in a popup when this slide is clicked. */
+  popup?: string[];
+  /** Page to open when this slide is clicked. */
+  href?: string;
 };
 
 const SLIDES: Slide[] = [
   {
-    src: "https://storage.googleapis.com/objects.ucausa.org/index/covor1.png",
-    fit: "cover",
-    showTitle: true,
-  },
-  {
-    src: "/assets/thanksgiving_UCA.jpg",
+    src: "/assets/jacky_liang_day.png",
     fit: "contain",
     showTitle: false,
+    href: "/national-rally",
   },
 ];
 
@@ -34,11 +35,15 @@ export default function HomeHero() {
   // makes the loop always move in the same direction.
   const [index, setIndex] = useState(0);
   const [animate, setAnimate] = useState(true);
+  const [popup, setPopup] = useState<string[] | null>(null);
 
+  // Pause the carousel while a popup is open.
   useEffect(() => {
+    // Nothing to rotate with a single slide.
+    if (popup || SLIDES.length < 2) return;
     const id = setInterval(() => setIndex((i) => i + 1), INTERVAL_MS);
     return () => clearInterval(id);
-  }, []);
+  }, [popup]);
 
   useEffect(() => {
     if (index < SLIDES.length) return;
@@ -95,6 +100,17 @@ export default function HomeHero() {
       <div
         className={`${styles.heroOverlay} ${active.showTitle ? "" : styles.heroOverlayLight}`}
       />
+      {active.href && (
+        <Link href={active.href} className={styles.heroSlideButton} aria-label="National Jacky Liang Day rallies" />
+      )}
+      {active.popup && (
+        <button
+          type="button"
+          className={styles.heroSlideButton}
+          onClick={() => setPopup(active.popup!)}
+          aria-label="Open poster"
+        />
+      )}
       <div
         className={`${styles.heroCenterTitle} ${active.showTitle ? "" : styles.heroCenterTitleHidden}`}
       >
@@ -114,6 +130,7 @@ export default function HomeHero() {
           </Link>
         </div>
       </div>
+      {popup && <HeroPopup images={popup} onClose={() => setPopup(null)} />}
     </section>
   );
 }

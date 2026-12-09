@@ -81,6 +81,21 @@
 
 .heroCenterTitleHidden {
   opacity: 0;
+  pointer-events: none;
+}
+
+.heroSlideButton {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  cursor: zoom-in;
+}
+
+a.heroSlideButton {
+  cursor: pointer;
 }
 
 .heroCenterTitle h1 {
