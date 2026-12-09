@@ -8,6 +8,8 @@ export type Poster = {
   url: string | null;
   stagingPath: string | null;
   sortOrder: number;
+  /** Admin only: short-lived signed link to a poster still waiting in staging. */
+  previewUrl?: string | null;
 };
 
 export type Rally = {

@@ -1,7 +1,8 @@
 import { randomUUID } from "node:crypto";
+import { cached, invalidate } from "./cache";
 import { query } from "./db";
 import { localToUtcIso } from "./format";
-import { deletePublic, deleteStaging, publish, signUpload } from "./storage";
+import { deletePublic, deleteStaging, publish, signRead, signUpload, stagingExists, type SignedUpload } from "./storage";
 import type { Poster, Rally, RallyWithPosters } from "./types";
 import type { RallySubmissionInput } from "./validate";
 
@@ -47,29 +48,42 @@ async function withPosters(rallies: Rally[], publishedOnly: boolean): Promise<Ra
   return rallies.map((r) => ({ ...r, posters: byRally.get(r.id) ?? [] }));
 }
 
-/** Published rallies, Online last, otherwise by state then city. */
-export async function listPublishedRallies(): Promise<RallyWithPosters[]> {
-  const rows = await query<RallyRow>(
-    `select * from rallies where status = 'published'
-     order by (state = '') , state, city`,
-  );
-  return withPosters(rows.map(toRally), true);
+/** Published rallies, Online last, otherwise by state then city. Cached for a minute. */
+export function listPublishedRallies(): Promise<RallyWithPosters[]> {
+  return cached("rallies:published", 60_000, async () => {
+    const rows = await query<RallyRow>(
+      `select * from rallies where status = 'published'
+       order by (state = '') , state, city`,
+    );
+    return withPosters(rows.map(toRally), true);
+  });
 }
 
+/** Every rally for the admin screen; staged posters get a signed preview link. */
 export async function listAllRallies(): Promise<RallyWithPosters[]> {
   const rows = await query<RallyRow>(
     `select * from rallies order by case status when 'pending' then 0 when 'published' then 1 else 2 end, state, city`,
   );
-  return withPosters(rows.map(toRally), false);
+  const rallies = await withPosters(rows.map(toRally), false);
+  await Promise.all(
+    rallies.flatMap((r) =>
+      r.posters.map(async (p) => {
+        if (p.url || !p.stagingPath) return;
+        p.previewUrl = (await stagingExists(p.stagingPath)) ? await signRead(p.stagingPath) : null;
+      }),
+    ),
+  );
+  return rallies;
 }
 
+export const MAX_POSTER_BYTES = 10 * 1024 * 1024;
 const EXT: Record<string, string> = { "image/jpeg": "jpg", "image/png": "png", "image/webp": "webp" };
 
 /** Saves an organizer's rally submission as pending; returns a poster upload URL if one is attached. */
 export async function createSubmission(
   input: RallySubmissionInput,
   ipHash: string,
-): Promise<{ rallyId: number; posterUploadUrl?: string }> {
+): Promise<{ rallyId: number; posterUpload?: SignedUpload }> {
   const slug = `sub-${randomUUID().slice(0, 8)}`;
   const [row] = await query<{ id: number }>(
     `insert into rallies (slug, city, state, starts_at, timezone, venue_address, contact, rsvp_url,
@@ -81,7 +95,7 @@ export async function createSubmission(
   if (!input.hasPoster || !input.posterType) return { rallyId: row.id };
   const stagingPath = `posters/${randomUUID()}.${EXT[input.posterType]}`;
   await query("insert into rally_posters (rally_id, staging_path, sort_order) values ($1, $2, 0)", [row.id, stagingPath]);
-  return { rallyId: row.id, posterUploadUrl: await signUpload(stagingPath, input.posterType) };
+  return { rallyId: row.id, posterUpload: await signUpload(stagingPath, input.posterType, MAX_POSTER_BYTES) };
 }
 
 export type RallyEditInput = {
@@ -138,15 +152,21 @@ export async function setRallyStatus(id: number, status: Rally["status"]): Promi
       "select id, staging_path from rally_posters where rally_id = $1 and url is null and staging_path is not null",
       [id],
     );
-    for (const p of staged) await publishPoster(p.id, p.staging_path);
+    for (const p of staged) {
+      // A poster whose upload never finished (or expired from staging) is dropped, not fatal.
+      if (await stagingExists(p.staging_path)) await publishPoster(p.id, p.staging_path);
+      else await query("delete from rally_posters where id = $1", [p.id]);
+    }
   }
   await query("update rallies set status = $2, updated_at = now() where id = $1", [id, status]);
+  invalidate("rallies:");
 }
 
 async function publishPoster(posterId: number, stagingPath: string): Promise<void> {
   const file = stagingPath.split("/").pop()!;
   const url = await publish(stagingPath, `national-jacky-liang-day-posters/submissions/${file}`);
   await query("update rally_posters set url = $2, staging_path = null where id = $1", [posterId, url]);
+  invalidate("rallies:");
 }
 
 export async function addPosterByUrl(rallyId: number, url: string): Promise<void> {
@@ -155,10 +175,11 @@ export async function addPosterByUrl(rallyId: number, url: string): Promise<void
      values ($1, $2, coalesce((select max(sort_order) + 1 from rally_posters where rally_id = $1), 0))`,
     [rallyId, url],
   );
+  invalidate("rallies:");
 }
 
 /** An admin poster upload: returns a signed URL; call confirmPosterUpload after the PUT. */
-export async function addPosterUpload(rallyId: number, contentType: string): Promise<{ posterId: number; uploadUrl: string }> {
+export async function addPosterUpload(rallyId: number, contentType: string): Promise<{ posterId: number } & SignedUpload> {
   const ext = EXT[contentType];
   if (!ext) throw new Error("Poster must be JPG, PNG or WEBP");
   const stagingPath = `posters/${randomUUID()}.${ext}`;
@@ -167,7 +188,7 @@ export async function addPosterUpload(rallyId: number, contentType: string): Pro
      values ($1, $2, coalesce((select max(sort_order) + 1 from rally_posters where rally_id = $1), 0)) returning id`,
     [rallyId, stagingPath],
   );
-  return { posterId: row.id, uploadUrl: await signUpload(stagingPath, contentType) };
+  return { posterId: row.id, ...(await signUpload(stagingPath, contentType, MAX_POSTER_BYTES)) };
 }
 
 /** Admin-uploaded posters are trusted: publish right away. */
@@ -182,6 +203,7 @@ export async function removePoster(posterId: number): Promise<void> {
     [posterId],
   );
   if (!p) return;
+  invalidate("rallies:");
   if (p.staging_path) await deleteStaging(p.staging_path);
   // Only delete files we uploaded; the original posters stay in the bucket.
   const marker = "/national-jacky-liang-day-posters/submissions/";
@@ -192,4 +214,5 @@ export async function deleteRally(id: number): Promise<void> {
   const posters = await query<{ id: number }>("select id from rally_posters where rally_id = $1", [id]);
   for (const p of posters) await removePoster(p.id);
   await query("delete from rallies where id = $1", [id]);
+  invalidate("rallies:");
 }

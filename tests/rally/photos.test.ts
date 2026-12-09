@@ -17,8 +17,8 @@ const JPEG = Buffer.from(
 const city = `TestCity-${randomUUID().slice(0, 8)}`;
 const input: PhotoBatchInput = { count: 2, city, state: "MA", rallyId: null, name: "Tester", caption: "hi", consent: true };
 
-async function put(url: string) {
-  const res = await fetch(url, { method: "PUT", headers: { "Content-Type": "image/jpeg" }, body: JPEG });
+async function put(upload: { url: string; headers: Record<string, string> }) {
+  const res = await fetch(upload.url, { method: "PUT", headers: upload.headers, body: JPEG });
   expect(res.status).toBe(200);
 }
 
@@ -51,10 +51,14 @@ describe.skipIf(!live)("photos", () => {
 
   it("marks only the photos whose file actually arrived as uploaded", async () => {
     const batch = await createBatch(input, "iphash");
-    await put(batch.uploads[0].url); // the second upload never happens (signal lost)
+    await put(batch.uploads[0]); // the second upload never happens (signal lost)
     const marked = await completeBatch(batch.batchId, batch.uploads.map((u) => ({ id: u.photoId, width: 1, height: 1 })));
     expect(marked).toBe(1);
     const pending = await listForAdmin("pending", 200, 0);
+    // Refreshing the moderation grid reuses the same preview link, so phones can cache images.
+    const again = await listForAdmin("pending", 200, 0);
+    const first = pending.find((p) => p.id === batch.uploads[0].photoId)!;
+    expect(again.find((p) => p.id === first.id)!.previewUrl).toBe(first.previewUrl);
     const ids = pending.map((p) => p.id);
     expect(ids).toContain(batch.uploads[0].photoId);
     expect(ids).not.toContain(batch.uploads[1].photoId);
@@ -62,7 +66,7 @@ describe.skipIf(!live)("photos", () => {
 
   it("keeps pending photos off the public wall, publishes approved ones, and approval is idempotent", async () => {
     const batch = await createBatch({ ...input, count: 1 }, "iphash");
-    await put(batch.uploads[0].url);
+    await put(batch.uploads[0]);
     await completeBatch(batch.batchId, [{ id: batch.uploads[0].photoId, width: 1, height: 1 }]);
     const id = batch.uploads[0].photoId;
 
@@ -84,7 +88,7 @@ describe.skipIf(!live)("photos", () => {
 
   it("rejecting deletes the staged file", async () => {
     const batch = await createBatch({ ...input, count: 1 }, "iphash");
-    await put(batch.uploads[0].url);
+    await put(batch.uploads[0]);
     await completeBatch(batch.batchId, [{ id: batch.uploads[0].photoId, width: 1, height: 1 }]);
     const [row] = await query<{ staging_path: string }>("select staging_path from photos where id = $1", [batch.uploads[0].photoId]);
     expect(await rejectPhotos([batch.uploads[0].photoId], adminId)).toBe(1);

@@ -1,6 +1,7 @@
 import { randomUUID } from "node:crypto";
+import { cached, invalidate } from "./cache";
 import { query, withTx } from "./db";
-import { deletePublic, deleteStaging, publicUrl, publish, signRead, signUpload, stagingInfo } from "./storage";
+import { deletePublic, deleteStaging, publicUrl, publish, signRead, signUpload, stagingInfo, type SignedUpload } from "./storage";
 import type { PhotoStatus } from "./types";
 import type { PhotoBatchInput } from "./validate";
 
@@ -31,9 +32,9 @@ function toPublic(r: PhotoRow): PublicPhoto {
 export async function createBatch(
   input: PhotoBatchInput,
   ipHash: string,
-): Promise<{ batchId: string; uploads: { photoId: number; url: string }[] }> {
+): Promise<{ batchId: string; uploads: ({ photoId: number } & SignedUpload)[] }> {
   const batchId = randomUUID();
-  const uploads: { photoId: number; url: string }[] = [];
+  const uploads: ({ photoId: number } & SignedUpload)[] = [];
   for (let i = 0; i < input.count; i++) {
     const stagingPath = `photos/${randomUUID()}.jpg`;
     const [row] = await query<{ id: number }>(
@@ -41,7 +42,7 @@ export async function createBatch(
        values ($1, $2, $3, $4, $5, $6, $7, $8, now()) returning id`,
       [batchId, stagingPath, input.city, input.state, input.rallyId, input.name, input.caption, ipHash],
     );
-    uploads.push({ photoId: row.id, url: await signUpload(stagingPath, "image/jpeg") });
+    uploads.push({ photoId: row.id, ...(await signUpload(stagingPath, "image/jpeg", MAX_PHOTO_BYTES)) });
   }
   return { batchId, uploads };
 }
@@ -75,23 +76,29 @@ export async function completeBatch(
   return marked;
 }
 
-/** Approved photos for the public wall, newest first. `before` is a photo id cursor. */
-export async function listApproved(opts: { city?: string; before?: number; limit?: number } = {}): Promise<PublicPhoto[]> {
+/** Approved photos for the public wall, newest first. Cached briefly: every open wall polls. */
+export function listApproved(opts: { city?: string; before?: number; limit?: number } = {}): Promise<PublicPhoto[]> {
   const limit = Math.min(Math.max(opts.limit ?? 30, 1), 60);
-  const rows = await query<PhotoRow>(
-    `select * from photos where status = 'approved'
-       and ($1::text is null or city = $1) and ($2::int is null or id < $2)
-     order by id desc limit $3`,
-    [opts.city || null, opts.before ?? null, limit],
-  );
-  return rows.map(toPublic);
+  const city = opts.city || null;
+  const before = opts.before ?? null;
+  return cached(`photos:approved:${city}:${before}:${limit}`, 15_000, async () => {
+    const rows = await query<PhotoRow>(
+      `select * from photos where status = 'approved'
+         and ($1::text is null or city = $1) and ($2::int is null or id < $2)
+       order by id desc limit $3`,
+      [city, before, limit],
+    );
+    return rows.map(toPublic);
+  });
 }
 
-export async function listApprovedCities(): Promise<string[]> {
-  const rows = await query<{ city: string }>(
-    "select city from photos where status = 'approved' group by city order by count(*) desc, city",
-  );
-  return rows.map((r) => r.city);
+export function listApprovedCities(): Promise<string[]> {
+  return cached("photos:cities", 60_000, async () => {
+    const rows = await query<{ city: string }>(
+      "select city from photos where status = 'approved' group by city order by count(*) desc, city",
+    );
+    return rows.map((r) => r.city);
+  });
 }
 
 export async function pendingCount(): Promise<number> {
@@ -113,7 +120,13 @@ export async function listForAdmin(status: PhotoStatus, limit: number, offset: n
       ...toPublic(r),
       status: r.status,
       reviewedAt: r.reviewed_at ? r.reviewed_at.toISOString() : null,
-      previewUrl: r.status === "approved" ? r.url : r.status === "pending" ? await signRead(r.staging_path) : null,
+      // Signed once and reused for 10 minutes (links last 15), so refreshes hit the browser cache.
+      previewUrl:
+        r.status === "approved"
+          ? r.url
+          : r.status === "pending"
+            ? await cached(`preview:${r.staging_path}`, 10 * 60_000, () => signRead(r.staging_path))
+            : null,
     })),
   );
 }
@@ -147,6 +160,7 @@ export async function approvePhotos(ids: number[], adminId: number): Promise<num
     });
     if (ok) done++;
   }
+  invalidate("photos:");
   return done;
 }
 
@@ -169,6 +183,7 @@ export async function unapprovePhotos(ids: number[], adminId: number): Promise<n
     [ids, adminId],
   );
   await Promise.all(rows.filter((r) => r.object_path).map((r) => deletePublic(r.object_path!)));
+  invalidate("photos:");
   return rows.length;
 }
 

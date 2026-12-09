@@ -42,8 +42,8 @@ export default function SubmitRallyForm() {
       });
       const data = await res.json().catch(() => ({}));
       if (!res.ok) throw new Error(data.error ?? "Submission failed");
-      if (poster && data.posterUploadUrl) {
-        const put = await fetch(data.posterUploadUrl, { method: "PUT", headers: { "Content-Type": poster.type }, body: poster });
+      if (poster && data.posterUpload) {
+        const put = await fetch(data.posterUpload.url, { method: "PUT", headers: data.posterUpload.headers, body: poster });
         if (!put.ok) throw new Error("Your details were saved, but the poster didn't upload. Please email it to info@ucausa.org.");
       }
       setDone(true);

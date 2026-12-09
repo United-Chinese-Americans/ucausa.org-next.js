@@ -12,6 +12,6 @@ export async function POST(req: Request) {
   if (!(await hit(`submit:${ipHash}`, LIMITS.submission.limit, LIMITS.submission.windowSec))) {
     return Response.json({ error: "Too many submissions. Please email info@ucausa.org instead." }, { status: 429 });
   }
-  const { posterUploadUrl } = await createSubmission(parsed.value, ipHash);
-  return Response.json({ ok: true, posterUploadUrl });
+  const { posterUpload } = await createSubmission(parsed.value, ipHash);
+  return Response.json({ ok: true, posterUpload });
 }

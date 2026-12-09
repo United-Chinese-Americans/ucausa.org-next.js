@@ -22,7 +22,12 @@ export async function compressImage(
   try {
     bitmap = await createImageBitmap(file, { imageOrientation: "from-image" });
   } catch {
-    throw new UnsupportedImageError((file as File).name ?? "image");
+    // Older Safari rejects the imageOrientation option; it applies EXIF rotation anyway.
+    try {
+      bitmap = await createImageBitmap(file);
+    } catch {
+      throw new UnsupportedImageError((file as File).name ?? "image");
+    }
   }
   const { width, height } = fitWithin(bitmap.width, bitmap.height, max);
   const canvas = document.createElement("canvas");

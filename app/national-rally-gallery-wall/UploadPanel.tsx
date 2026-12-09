@@ -18,11 +18,16 @@ type Item = {
 const MAX_FILES = 9;
 const OTHER = "other";
 
-function putWithProgress(url: string, blob: Blob, onProgress: (pct: number) => void): Promise<void> {
+function putWithProgress(
+  url: string,
+  headers: Record<string, string>,
+  blob: Blob,
+  onProgress: (pct: number) => void,
+): Promise<void> {
   return new Promise((resolve, reject) => {
     const xhr = new XMLHttpRequest();
     xhr.open("PUT", url);
-    xhr.setRequestHeader("Content-Type", "image/jpeg");
+    for (const [k, v] of Object.entries(headers)) xhr.setRequestHeader(k, v);
     xhr.upload.onprogress = (e) => e.lengthComputable && onProgress(Math.round((e.loaded / e.total) * 100));
     xhr.onload = () => (xhr.status >= 200 && xhr.status < 300 ? resolve() : reject(new Error(`Upload failed (${xhr.status})`)));
     xhr.onerror = () => reject(new Error("Network error"));
@@ -108,16 +113,18 @@ export default function UploadPanel({ rallies }: { rallies: RallyOption[] }) {
           count: ready.length, city, state, rallyId: rally?.id ?? null, name, caption, consent, honeypot,
         }),
       });
-      const data = await init.json();
-      if (!init.ok) throw new Error(data.error ?? "Upload failed");
+      const data = await init.json().catch(() => ({}));
+      if (!init.ok || !Array.isArray(data.uploads)) {
+        throw new Error(data.error ?? "Upload failed. Please try again. / 上传失败，请重试。");
+      }
 
       // 3. Upload straight to storage, a few at a time.
       const results: { id: number; width: number; height: number }[] = [];
       await Promise.all(
         ready.map(async (r, i) => {
-          const { photoId, url } = data.uploads[i];
+          const { photoId, url, headers } = data.uploads[i];
           try {
-            await putWithProgress(url, r.blob, (pct) => update(r.item.key, { progress: pct }));
+            await putWithProgress(url, headers, r.blob, (pct) => update(r.item.key, { progress: pct }));
             update(r.item.key, { status: "done", progress: 100 });
             results.push({ id: photoId, width: r.width, height: r.height });
           } catch {
@@ -126,13 +133,16 @@ export default function UploadPanel({ rallies }: { rallies: RallyOption[] }) {
         }),
       );
 
-      // 4. Tell the server which ones made it.
-      await fetch("/api/rally/photos/complete", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ batchId: data.batchId, photos: results }),
-      });
+      // 4. Tell the server which ones made it (retry once on a flaky connection).
       if (results.length === 0) throw new Error("Upload failed. Please check your connection and try again. / 上传失败，请重试。");
+      const finish = () =>
+        fetch("/api/rally/photos/complete", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ batchId: data.batchId, photos: results }),
+        }).catch(() => null);
+      const done = (await finish()) ?? (await finish());
+      if (!done?.ok) throw new Error("Your photos uploaded but couldn't be confirmed. Please try again. / 照片未能确认，请重试。");
       setDone(true);
     } catch (err) {
       setError(err instanceof Error ? err.message : "Upload failed");

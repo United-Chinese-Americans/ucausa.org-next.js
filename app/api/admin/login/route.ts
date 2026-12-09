@@ -15,7 +15,9 @@ export async function POST(req: Request) {
   const password = typeof body?.password === "string" ? body.password : "";
   if (!email || !password) return Response.json({ error: "Enter your email and password" }, { status: 400 });
 
-  const allowed = await hit(`login:${hashIp(clientIp(req))}:${email}`, LIMITS.login.limit, LIMITS.login.windowSec);
+  const allowed =
+    (await hit(`login:${hashIp(clientIp(req))}:${email}`, LIMITS.login.limit, LIMITS.login.windowSec)) &&
+    (await hit(`login-email:${email}`, LIMITS.loginPerEmail.limit, LIMITS.loginPerEmail.windowSec));
   if (!allowed) return Response.json({ error: "Too many attempts. Try again in 15 minutes." }, { status: 429 });
 
   const rows = await query<{ id: number; password_hash: string }>(

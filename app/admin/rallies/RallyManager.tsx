@@ -92,8 +92,8 @@ export default function RallyManager() {
   async function uploadPoster(file: File) {
     if (!form?.id) return;
     await run(async () => {
-      const { posterId, uploadUrl } = await post({ action: "posterUpload", rallyId: form.id, contentType: file.type });
-      const put = await fetch(uploadUrl, { method: "PUT", headers: { "Content-Type": file.type }, body: file });
+      const { posterId, url, headers } = await post({ action: "posterUpload", rallyId: form.id, contentType: file.type });
+      const put = await fetch(url, { method: "PUT", headers, body: file });
       if (!put.ok) throw new Error("Poster upload failed");
       await post({ action: "posterConfirm", posterId });
     });
@@ -166,8 +166,14 @@ export default function RallyManager() {
                     {p.url ? (
                       // eslint-disable-next-line @next/next/no-img-element
                       <a href={p.url} target="_blank" rel="noreferrer"><img src={p.url} alt="" /></a>
+                    ) : p.previewUrl ? (
+                      // Not public yet: shown through a short-lived private link.
+                      <a href={p.previewUrl} target="_blank" rel="noreferrer" title="Goes public when the rally is published">
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img src={p.previewUrl} alt="" style={{ outline: "3px dashed #f5a623" }} />
+                      </a>
                     ) : (
-                      <div className={styles.cardImgGone} style={{ height: 150 }}>Waits for publish</div>
+                      <div className={styles.cardImgGone} style={{ height: 150 }}>Upload missing</div>
                     )}
                     <button type="button" className={styles.linkBtn} onClick={() => confirm("Remove this poster?") && run(() => post({ action: "posterRemove", posterId: p.id }))}>
                       Remove

@@ -82,10 +82,12 @@ npm run admin:create -- someone@example.com "Name"   # create an admin or reset 
 npm test                  # unit tests; also live DB/bucket tests when .env.local is present
 ```
 
-**Deploy** (adds the database connection and secrets to the existing command):
+**Deploy** (adds the database connection and secrets to the existing command). `--max-instances 4` keeps
+connections within the db-f1-micro limit (~25): each instance opens at most 5; public reads are cached in memory.
 
 ```bash
 gcloud run deploy ucausa-web --source . --region us-central1 --allow-unauthenticated \
+  --max-instances 4 \
   --add-cloudsql-instances silken-facet-484302-s2:us-central1:ucausa-db \
   --set-env-vars INSTANCE_CONNECTION_NAME=silken-facet-484302-s2:us-central1:ucausa-db,DB_NAME=ucausa,DB_USER=ucausa_app,STAGING_BUCKET=ucausa-rally-staging,PUBLIC_BUCKET=objects.ucausa.org \
   --set-secrets DB_PASSWORD=rally-db-password:latest,SESSION_SECRET=rally-session-secret:latest,IP_HASH_SALT=rally-ip-salt:latest

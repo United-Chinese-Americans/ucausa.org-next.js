@@ -73,9 +73,17 @@ describe("parseRallySubmission", () => {
 });
 
 describe("clientIp / hashIp", () => {
-  it("takes the first X-Forwarded-For hop", () => {
-    const req = new Request("http://x", { headers: { "x-forwarded-for": "1.2.3.4, 10.0.0.1" } });
-    expect(clientIp(req)).toBe("1.2.3.4");
+  const req = (headers: Record<string, string>) => new Request("http://x", { headers });
+  it("ignores a spoofed leftmost X-Forwarded-For hop and uses the one Google appended", () => {
+    expect(clientIp(req({ "x-forwarded-for": "6.6.6.6, 1.2.3.4" }))).toBe("1.2.3.4");
+    expect(clientIp(req({ "x-forwarded-for": "1.2.3.4" }))).toBe("1.2.3.4");
+  });
+  it("trusts CF-Connecting-IP only when the request came through Cloudflare", () => {
+    // Via Cloudflare: the last hop is a Cloudflare edge address.
+    expect(clientIp(req({ "x-forwarded-for": "9.9.9.9, 1.2.3.4, 172.70.1.1", "cf-connecting-ip": "1.2.3.4" }))).toBe("1.2.3.4");
+    expect(clientIp(req({ "x-forwarded-for": "1.2.3.4, 2606:4700:10::ac43:1", "cf-connecting-ip": "1.2.3.4" }))).toBe("1.2.3.4");
+    // Straight to Cloud Run with a forged header: ignored.
+    expect(clientIp(req({ "x-forwarded-for": "5.5.5.5", "cf-connecting-ip": "7.7.7.7" }))).toBe("5.5.5.5");
   });
   it("hashes deterministically without exposing the address", () => {
     expect(hashIp("1.2.3.4")).toBe(hashIp("1.2.3.4"));

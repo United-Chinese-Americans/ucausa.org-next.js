@@ -19,15 +19,26 @@ function gcs(): Storage {
 const staging = (path: string) => gcs().bucket(STAGING_BUCKET).file(path);
 const published = (path: string) => gcs().bucket(PUBLIC_BUCKET).file(path);
 
-/** Signed URL a browser can PUT one file of exactly `contentType` to. */
-export async function signUpload(path: string, contentType: string): Promise<string> {
+export type SignedUpload = { url: string; headers: Record<string, string> };
+
+/**
+ * Signed URL a browser can PUT one file to. The browser must send exactly `headers`.
+ * The link is single-use (it can only create the object, never replace it, so nobody
+ * can swap a file after an admin has looked at it) and refuses bodies over `maxBytes`.
+ */
+export async function signUpload(path: string, contentType: string, maxBytes: number): Promise<SignedUpload> {
+  const extensionHeaders = {
+    "x-goog-if-generation-match": "0",
+    "x-goog-content-length-range": `0,${maxBytes}`,
+  };
   const [url] = await staging(path).getSignedUrl({
     version: "v4",
     action: "write",
     expires: Date.now() + SIGNED_URL_TTL_MS,
     contentType,
+    extensionHeaders,
   });
-  return url;
+  return { url, headers: { "Content-Type": contentType, ...extensionHeaders } };
 }
 
 /** Signed URL for an admin to view a staged (unapproved) file. */
@@ -63,9 +74,8 @@ export async function stagingInfo(path: string): Promise<{ size: number; content
  */
 export async function publish(stagingPath: string, publicPath: string): Promise<string> {
   if (await stagingExists(stagingPath)) {
-    await staging(stagingPath).copy(published(publicPath), {
-      metadata: { cacheControl: "public, max-age=31536000" },
-    });
+    // Short cache lifetime so a taken-down photo stops being served within minutes.
+    await staging(stagingPath).copy(published(publicPath), { cacheControl: "public, max-age=300" });
     await staging(stagingPath).delete({ ignoreNotFound: true });
   } else {
     const [exists] = await published(publicPath).exists();

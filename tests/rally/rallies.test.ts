@@ -19,7 +19,7 @@ describe.skipIf(!live)("rallies admin", () => {
   });
 
   it("publishing a submission publishes its staged poster under submissions/", async () => {
-    const { rallyId, posterUploadUrl } = await createSubmission(
+    const { rallyId, posterUpload } = await createSubmission(
       {
         city, state: "NY", startsAtLocal: "2026-12-12T13:00", timezone: "America/New_York",
         venueAddress: "1 Main St", organizerContact: "a@b.c", rsvpUrl: null, hasPoster: true, posterType: "image/png",
@@ -28,7 +28,7 @@ describe.skipIf(!live)("rallies admin", () => {
     );
     // 1x1 PNG
     const png = Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==", "base64");
-    expect((await fetch(posterUploadUrl!, { method: "PUT", headers: { "Content-Type": "image/png" }, body: png })).status).toBe(200);
+    expect((await fetch(posterUpload!.url, { method: "PUT", headers: posterUpload!.headers, body: png })).status).toBe(200);
 
     expect((await listPublishedRallies()).some((r) => r.id === rallyId)).toBe(false);
     await setRallyStatus(rallyId, "published");
@@ -36,6 +36,37 @@ describe.skipIf(!live)("rallies admin", () => {
     expect(rally.posters).toHaveLength(1);
     expect(rally.posters[0].url).toMatch(/\/objects\.ucausa\.org\/national-jacky-liang-day-posters\/submissions\/[0-9a-f-]+\.png$/);
     expect((await fetch(rally.posters[0].url!)).status).toBe(200);
+  });
+
+  it("shows admins a signed preview of a submitted poster before it is published", async () => {
+    const { rallyId, posterUpload } = await createSubmission(
+      {
+        city, state: "NY", startsAtLocal: "2026-12-12T13:00", timezone: "America/New_York",
+        venueAddress: "1 Main St", organizerContact: "a@b.c", rsvpUrl: null, hasPoster: true, posterType: "image/png",
+      },
+      "iphash",
+    );
+    const png = Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==", "base64");
+    await fetch(posterUpload!.url, { method: "PUT", headers: posterUpload!.headers, body: png });
+    const poster = (await listAllRallies()).find((r) => r.id === rallyId)!.posters[0];
+    expect(poster.url).toBeNull();
+    expect(poster.previewUrl).toMatch(/^https:\/\/storage\.googleapis\.com\/ucausa-rally-staging\//);
+    expect((await fetch(poster.previewUrl!)).status).toBe(200);
+  });
+
+  it("publishes a submission even when its poster never finished uploading, dropping the missing poster", async () => {
+    const { rallyId } = await createSubmission(
+      {
+        city, state: "NY", startsAtLocal: "2026-12-12T13:00", timezone: "America/New_York",
+        venueAddress: "1 Main St", organizerContact: "a@b.c", rsvpUrl: null, hasPoster: true, posterType: "image/png",
+      },
+      "iphash",
+    ); // the organizer's poster PUT failed
+    await setRallyStatus(rallyId, "published");
+    const rally = (await listPublishedRallies()).find((r) => r.id === rallyId)!;
+    expect(rally).toBeDefined();
+    expect(rally.posters).toHaveLength(0);
+    expect((await listAllRallies()).find((r) => r.id === rallyId)!.posters).toHaveLength(0);
   });
 
   it("edits a rally and removes a poster", async () => {

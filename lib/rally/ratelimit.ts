@@ -19,9 +19,13 @@ export async function hit(key: string, limit: number, windowSec: number, amount 
   return rows[0].count <= limit;
 }
 
+// Per-IP limits are generous on purpose: at a rally many phones share one address
+// (venue Wi-Fi, carrier NAT). Moderation is the real gate; these only stop floods.
 export const LIMITS = {
-  photoBatch: { limit: 5, windowSec: 600 },
-  photosPerDay: { limit: 60, windowSec: 86400 },
-  submission: { limit: 5, windowSec: 3600 },
+  photoBatch: { limit: 30, windowSec: 600 },
+  photosPerDay: { limit: 500, windowSec: 86400 },
+  submission: { limit: 10, windowSec: 3600 },
   login: { limit: 10, windowSec: 900 },
+  /** Per account, whatever the IP, so rotating addresses can't brute-force a password. */
+  loginPerEmail: { limit: 20, windowSec: 900 },
 } as const;
