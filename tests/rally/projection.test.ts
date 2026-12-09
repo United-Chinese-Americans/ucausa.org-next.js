@@ -30,4 +30,8 @@ describe("project", () => {
     expect(seattle[0]).toBeLessThan(boston[0]);
     expect(seattle[1]).toBeLessThan(miami[1]);
   });
+
+  it("rounds to hundredths so server and browser render identical SVG", () => {
+    for (const v of project(-122.0287, 37.3177)) expect(Math.round(v * 100) / 100).toBe(v);
+  });
 });

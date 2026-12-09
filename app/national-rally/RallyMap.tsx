@@ -33,6 +33,13 @@ const SKIP_STATES = new Set(["AK", "HI"]);
 
 // Bay Area inset, drawn lower-left like the poster.
 const INSET = { x: -60, y: 400, w: 210, h: 215 };
+// Label offsets (in inset pixels) for Bay Area cities whose labels would collide.
+const BAY_LABEL: Record<string, { dx: number; dy: number; anchor: "start" | "end" }> = {
+  "san-francisco": { dx: 7, dy: -5, anchor: "start" },
+  oakland: { dx: 7, dy: 11, anchor: "start" },
+  cupertino: { dx: -7, dy: 3.5, anchor: "end" },
+};
+const BAY_DEFAULT = { dx: 7, dy: 3.5, anchor: "start" as const };
 
 type Placed = {
   key: string;
@@ -221,12 +228,19 @@ export default function RallyMap({ rallies, onOpenPoster, onSelectCity }: Props)
                 return (
                   <g key={r.slug} className={styles.marker} {...handlers(key)} aria-label={`${r.city}: show poster`}>
                     <circle cx={x} cy={y} r={9 * unit} className={styles.hit} />
-                    <circle cx={x} cy={y} r={(activeKey === key ? 5 : 3.8) * unit} className={styles.dot} />
+                    <circle
+                      cx={x}
+                      cy={y}
+                      r={(activeKey === key ? 5 : 3.8) * unit}
+                      className={styles.dot}
+                      style={{ strokeWidth: 1.6 * unit }}
+                    />
                     <text
-                      x={x + 7 * unit}
-                      y={y + 3.5 * unit}
+                      x={x + (BAY_LABEL[r.slug] ?? BAY_DEFAULT).dx * unit}
+                      y={y + (BAY_LABEL[r.slug] ?? BAY_DEFAULT).dy * unit}
+                      textAnchor={(BAY_LABEL[r.slug] ?? BAY_DEFAULT).anchor}
                       className={`${styles.label} ${activeKey === key ? styles.labelActive : ""}`}
-                      style={{ fontSize: 11 * unit }}
+                      style={{ fontSize: 11 * unit, strokeWidth: 3 * unit }}
                     >
                       {r.city}
                     </text>
