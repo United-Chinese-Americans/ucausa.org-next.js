@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { SIGN_UP_LABEL, SIGN_UP_URL } from "@/lib/rally/links";
 import { listApproved, listApprovedCities } from "@/lib/rally/photos";
 import { listPublishedRallies } from "@/lib/rally/rallies";
 import UploadPanel from "./UploadPanel";
@@ -33,9 +34,14 @@ export default async function GalleryWallPage() {
           coordinator approves them.
         </p>
         <UploadPanel rallies={rallyOptions} />
-        <Link href="/national-rally" className={styles.heroLink}>
-          Find a rally near you / 查找附近集会 →
-        </Link>
+        <div className={styles.heroLinks}>
+          <Link href="/national-rally" className={styles.heroLink}>
+            Find a rally near you / 查找附近集会 →
+          </Link>
+          <a href={SIGN_UP_URL} target="_blank" rel="noopener noreferrer" className={styles.heroLink}>
+            {SIGN_UP_LABEL} →
+          </a>
+        </div>
       </section>
       <Gallery initialPhotos={photos} initialCities={cities} />
     </>

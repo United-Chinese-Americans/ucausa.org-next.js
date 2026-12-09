@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { dateBlock, formatRallyTime, mapsUrl } from "@/lib/rally/format";
+import { SIGN_UP_LABEL, SIGN_UP_URL } from "@/lib/rally/links";
 import { listPublishedRallies } from "@/lib/rally/rallies";
 import NationalRallyClient, { type CardRally } from "./NationalRallyClient";
 import SubmitRallyForm from "./SubmitRallyForm";
@@ -49,6 +50,10 @@ export default async function NationalRallyPage() {
             In loving memory of Jacky Jie Cai Liang — a nationwide commemoration in {cards.filter((c) => c.state).length}+
             cities. Find the rally nearest you, download the local poster, and bring your friends.
           </p>
+          <a href={SIGN_UP_URL} target="_blank" rel="noopener noreferrer" className={styles.btnSignUp}>
+            <span className="material-symbols-outlined" aria-hidden>how_to_reg</span>
+            {SIGN_UP_LABEL}
+          </a>
           <div className={styles.heroButtons}>
             <a href="#directory" className={styles.btnPrimary}>
               Find your city / 查找城市
@@ -68,7 +73,12 @@ export default async function NationalRallyPage() {
         <h2>Submit a New City Rally / 提交新的城市集会</h2>
         <p>
           Organizing a rally that isn&rsquo;t listed? Send us the details and we&rsquo;ll publish it after review. You can
-          also email <a href="mailto:info@ucausa.org">info@ucausa.org</a> or call 304-362-9935.
+          also email <a href="mailto:info@ucausa.org">info@ucausa.org</a> or call 304-362-9935. Want to join as an
+          individual?{" "}
+          <a href={SIGN_UP_URL} target="_blank" rel="noopener noreferrer">
+            {SIGN_UP_LABEL}
+          </a>
+          .
         </p>
         <SubmitRallyForm />
       </section>

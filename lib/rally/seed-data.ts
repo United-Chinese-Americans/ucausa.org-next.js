@@ -29,6 +29,9 @@ const CT = "America/Chicago";
 const MT = "America/Denver";
 const PT = "America/Los_Angeles";
 
+/** For rallies whose posters give different times. */
+const SEE_POSTERS = "Sat, Dec 12 · see posters for time / 时间见海报";
+
 const BAY = { regionLabel: "Bay Area", timezone: PT, posters: ["bay-area.jpg"] };
 
 export const SEED_RALLIES: SeedRally[] = [
@@ -86,7 +89,7 @@ export const SEED_RALLIES: SeedRally[] = [
   },
   {
     slug: "austin", city: "Austin", state: "TX", lat: 30.2716, lng: -97.7469, timezone: CT,
-    startsAt: "2026-12-12T11:30:00-06:00", timeNote: "Sat, Dec 12 · 11:30 AM–1:00 PM CST",
+    startsAt: "2026-12-12T11:30:00-06:00", timeNote: SEE_POSTERS,
     venueName: "Wooldridge Square", venueAddress: "900 Guadalupe St., Austin, TX",
     organizer: "Asian American Cultural Center, Austin Chinese-American Network, Texas Asian American Association, Asian Texans for Justice Action Fund",
     posters: ["austin1.jpg", "austin2.jpg"],
@@ -102,7 +105,7 @@ export const SEED_RALLIES: SeedRally[] = [
   // Midwest
   {
     slug: "iowa-city", city: "Iowa City", state: "IA", lat: 41.6589, lng: -91.5338, timezone: CT,
-    timeNote: "Sat, Dec 12 · see posters for time / 时间见海报", venueName: "Ped Mall",
+    timeNote: SEE_POSTERS, venueName: "Ped Mall",
     venueAddress: "Pedestrian Mall, Downtown Iowa City, IA",
     organizer: "United Chinese Americans, Iowa City Area Chinese Association, Chinese Church of Iowa City, APAPA Eastern Iowa",
     posters: ["iowa-city2.jpg", "iowa-city1.jpg"],

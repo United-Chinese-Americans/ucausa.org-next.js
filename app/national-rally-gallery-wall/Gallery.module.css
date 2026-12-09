@@ -29,9 +29,16 @@
   line-height: 1.5;
 }
 
+.heroLinks {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px 24px;
+  margin-top: 20px;
+}
+
 .heroLink {
   display: inline-block;
-  margin-top: 20px;
   color: var(--blue);
   text-decoration: underline;
 }
