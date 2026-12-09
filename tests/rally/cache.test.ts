@@ -34,3 +34,20 @@ describe("cached", () => {
     expect(await cached("t:d", 1000, load)).toBe(7);
   });
 });
+
+describe("cache shared across module copies", () => {
+  it("invalidating through one copy clears entries cached by another", async () => {
+    // Next bundles API routes and pages separately, so each can load its own copy of
+    // this module; an admin approval must still clear what the public page cached.
+    vi.resetModules();
+    const pageCopy = await import("@/lib/rally/cache");
+    vi.resetModules();
+    const apiCopy = await import("@/lib/rally/cache");
+    expect(pageCopy).not.toBe(apiCopy);
+    const load = vi.fn(async () => "v");
+    await pageCopy.cached("t:shared", 60_000, load);
+    apiCopy.invalidate("t:");
+    await pageCopy.cached("t:shared", 60_000, load);
+    expect(load).toHaveBeenCalledTimes(2);
+  });
+});
