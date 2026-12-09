@@ -20,6 +20,14 @@ type NavItem = {
 const NAV_ITEMS: NavItem[] = [
   { label: "HOME", href: "/" },
   {
+    label: "12/12 RALLY",
+    href: "/national-rally",
+    dropdown: [
+      { label: "Rally Map & Posters", href: "/national-rally" },
+      { label: "Photo Wall", href: "/national-rally-gallery-wall" },
+    ],
+  },
+  {
     label: "ABOUT",
     href: "/about",
     dropdown: [
