@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import { SIGN_UP_URL } from "@/lib/rally/links";
 import styles from "./Header.module.css";
 
 type NavLink = {
@@ -19,6 +20,15 @@ type NavItem = {
 
 const NAV_ITEMS: NavItem[] = [
   { label: "HOME", href: "/" },
+  {
+    label: "12/12 RALLY",
+    href: "/national-rally",
+    dropdown: [
+      { label: "Rally Map & Posters", href: "/national-rally" },
+      { label: "Photo Wall", href: "/national-rally-gallery-wall" },
+      { label: "National Jacky Liang Day Sign Up", href: SIGN_UP_URL, external: true },
+    ],
+  },
   {
     label: "ABOUT",
     href: "/about",

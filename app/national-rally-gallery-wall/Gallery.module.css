@@ -1,0 +1,428 @@
+/* Colors sampled from the National Jacky Liang Day poster. */
+.hero {
+  --navy: #011338;
+  --pink: #f53279;
+  --blue: #75aada;
+  background: linear-gradient(180deg, #011338 0%, #0b2650 100%);
+  color: #fff;
+  padding: 130px 16px 48px;
+  text-align: center;
+}
+
+.kicker {
+  color: var(--pink);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  margin: 0 0 8px;
+}
+
+.hero h1 {
+  font-family: var(--font-display), sans-serif;
+  font-size: clamp(2rem, 7vw, 3.4rem);
+  margin: 0 0 12px;
+}
+
+.sub {
+  max-width: 640px;
+  margin: 0 auto 24px;
+  opacity: 0.9;
+  line-height: 1.5;
+}
+
+.heroLinks {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px 24px;
+  margin-top: 20px;
+}
+
+.heroLink {
+  display: inline-block;
+  color: var(--blue);
+  text-decoration: underline;
+}
+
+.uploadCta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 56px;
+  width: 100%;
+  max-width: 420px;
+  padding: 14px 24px;
+  border: 0;
+  border-radius: 999px;
+  background: #f53279;
+  color: #fff;
+  font-size: 1.15rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 6px 20px rgba(245, 50, 121, 0.4);
+}
+
+.uploadCta:disabled {
+  opacity: 0.7;
+  cursor: progress;
+}
+
+.panel {
+  max-width: 520px;
+  margin: 0 auto;
+  padding: 20px;
+  border-radius: 16px;
+  background: #fff;
+  color: #1a1a2e;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.filePick {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 64px;
+  border: 2px dashed #75aada;
+  border-radius: 12px;
+  color: #011338;
+  font-weight: 600;
+  cursor: pointer;
+  text-align: center;
+  padding: 10px;
+}
+
+.filePick input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+.thumbs {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.thumb {
+  position: relative;
+  aspect-ratio: 1;
+  border-radius: 8px;
+  overflow: hidden;
+  background: #eef2f8;
+}
+
+.thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.progress {
+  position: absolute;
+  left: 6px;
+  right: 6px;
+  bottom: 6px;
+  height: 6px;
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.7);
+  overflow: hidden;
+}
+
+.progress div {
+  height: 100%;
+  background: #f53279;
+  transition: width 0.2s;
+}
+
+.thumbOk,
+.thumbRemove {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 0;
+  display: grid;
+  place-items: center;
+  font-size: 1rem;
+  color: #fff;
+}
+
+.thumbOk {
+  background: #1d9a5b;
+}
+
+.thumbRemove {
+  background: rgba(1, 19, 56, 0.75);
+  cursor: pointer;
+}
+
+.thumbErr {
+  position: absolute;
+  inset: auto 0 0 0;
+  padding: 4px;
+  background: rgba(180, 20, 50, 0.9);
+  color: #fff;
+  font-size: 0.7rem;
+  text-align: center;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  flex: 1;
+}
+
+.field em {
+  font-style: normal;
+  font-weight: 400;
+  color: #667;
+  float: right;
+}
+
+.field input,
+.field select,
+.field textarea {
+  font: inherit;
+  font-weight: 400;
+  font-size: 16px; /* stops iOS from zooming in */
+  padding: 10px 12px;
+  border: 1px solid #c8d3e3;
+  border-radius: 8px;
+  background: #fff;
+}
+
+.row {
+  display: flex;
+  gap: 10px;
+}
+
+.honeypot {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+}
+
+.consent {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  font-size: 0.95rem;
+  line-height: 1.4;
+}
+
+.consent input {
+  width: 22px;
+  height: 22px;
+  flex: none;
+  margin-top: 1px;
+}
+
+.removal {
+  margin: -4px 0 0;
+  font-size: 0.8rem;
+  color: #556;
+}
+
+.formError {
+  margin: 0;
+  color: #c0143c;
+  font-weight: 600;
+}
+
+.success {
+  margin: 0;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #11653d;
+  line-height: 1.5;
+}
+
+.secondaryBtn {
+  display: block;
+  margin: 24px auto 0;
+  padding: 12px 24px;
+  border-radius: 999px;
+  border: 2px solid #011338;
+  background: #fff;
+  color: #011338;
+  font-weight: 700;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+.gallerySection {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 32px 12px 64px;
+}
+
+.filters {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding-bottom: 8px;
+  margin-bottom: 16px;
+}
+
+.chip,
+.chipActive {
+  flex: none;
+  padding: 8px 16px;
+  border-radius: 999px;
+  border: 1px solid #75aada;
+  background: #fff;
+  color: #011338;
+  font-size: 0.95rem;
+  cursor: pointer;
+}
+
+.chipActive {
+  background: #011338;
+  border-color: #011338;
+  color: #fff;
+}
+
+.freshBtn {
+  display: block;
+  margin: 0 auto 16px;
+  padding: 10px 20px;
+  border-radius: 999px;
+  border: 0;
+  background: #f53279;
+  color: #fff;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.empty {
+  text-align: center;
+  color: #556;
+  padding: 40px 0;
+}
+
+.masonry {
+  column-count: 2;
+  column-gap: 8px;
+}
+
+@media (min-width: 700px) {
+  .masonry {
+    column-count: 3;
+    column-gap: 12px;
+  }
+}
+
+@media (min-width: 1050px) {
+  .masonry {
+    column-count: 4;
+  }
+}
+
+.tile {
+  position: relative;
+  display: block;
+  width: 100%;
+  margin: 0 0 8px;
+  padding: 0;
+  border: 0;
+  border-radius: 10px;
+  overflow: hidden;
+  break-inside: avoid;
+  cursor: zoom-in;
+  background: #eef2f8;
+}
+
+.tile img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.tileCity {
+  position: absolute;
+  left: 8px;
+  bottom: 8px;
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: rgba(1, 19, 56, 0.75);
+  color: #fff;
+  font-size: 0.8rem;
+}
+
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  background: rgba(1, 10, 30, 0.94);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.lbFigure {
+  margin: 0;
+  max-width: min(1100px, 94vw);
+  color: #fff;
+  text-align: center;
+}
+
+.lbFigure img {
+  max-width: 100%;
+  max-height: 78vh;
+  object-fit: contain;
+}
+
+.lbFigure figcaption {
+  padding: 10px 12px 0;
+}
+
+.lbFigure figcaption p {
+  margin: 6px 0 0;
+  opacity: 0.9;
+}
+
+.lbClose,
+.lbNav {
+  position: absolute;
+  border: 0;
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+  border-radius: 50%;
+  width: 48px;
+  height: 48px;
+  font-size: 2rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.lbClose {
+  top: 16px;
+  right: 16px;
+}
+
+.lbNav {
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.lbPrev {
+  left: 12px;
+}
+
+.lbNext {
+  right: 12px;
+}
