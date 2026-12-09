@@ -1,0 +1,434 @@
+/* Palette sampled from the National Jacky Liang Day poster. */
+.hero {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 40px;
+  padding: 130px 20px 56px;
+  background: linear-gradient(160deg, #011338 0%, #0b2650 60%, #3a1450 100%);
+  color: #fff;
+}
+
+.heroText {
+  max-width: 560px;
+}
+
+.kicker {
+  color: #f53279;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  margin: 0 0 10px;
+}
+
+.hero h1 {
+  font-size: clamp(2.2rem, 6vw, 3.4rem);
+  margin: 0 0 16px;
+  line-height: 1.1;
+}
+
+.hero h1 span {
+  display: block;
+  font-family: var(--font-display), sans-serif;
+  font-size: 0.62em;
+  margin-top: 8px;
+  color: #ffe9f1;
+}
+
+.lead {
+  font-size: 1.1rem;
+  line-height: 1.6;
+  opacity: 0.92;
+  margin: 0 0 24px;
+}
+
+.heroButtons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.btnPrimary,
+.btnGhost {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 12px 22px;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 1rem;
+  text-decoration: none;
+  cursor: pointer;
+  border: 2px solid #f53279;
+}
+
+.btnPrimary {
+  background: #f53279;
+  color: #fff;
+}
+
+.btnPrimary:disabled {
+  opacity: 0.6;
+}
+
+.btnGhost {
+  background: transparent;
+  color: #fff;
+  border-color: #75aada;
+}
+
+.heroPoster {
+  width: min(320px, 40vw);
+  border-radius: 12px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+}
+
+@media (max-width: 800px) {
+  .hero {
+    flex-direction: column;
+    padding-top: 110px;
+    text-align: center;
+  }
+
+  .heroButtons {
+    justify-content: center;
+  }
+
+  .heroPoster {
+    width: min(300px, 80vw);
+  }
+}
+
+.sectionTitle {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  flex-wrap: wrap;
+  font-size: 1.6rem;
+  color: #1a1a2e;
+  margin: 0 0 8px;
+  padding-left: 12px;
+  border-left: 5px solid #1a73c8;
+}
+
+.sectionTitle span {
+  font-weight: 700;
+}
+
+.sectionHint {
+  margin: 0 0 16px;
+  color: #556;
+}
+
+.mapSection,
+.directory,
+.submitSection {
+  max-width: 1150px;
+  margin: 0 auto;
+  padding: 44px 16px 8px;
+}
+
+.directory {
+  padding-top: 36px;
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 14px 0 18px;
+}
+
+.filters select,
+.filters input {
+  font: inherit;
+  font-size: 16px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid #c8d3e3;
+  min-width: 200px;
+  flex: 1;
+  max-width: 320px;
+}
+
+.empty {
+  color: #556;
+}
+
+.cards {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* Card layout follows the reference "集会和声援活动" listing. */
+.card {
+  display: flex;
+  gap: 18px;
+  padding: 18px;
+  border: 1px solid #e3e8f0;
+  border-left: 4px solid #1a73c8;
+  border-radius: 14px;
+  background: #fff;
+  scroll-margin-top: 120px;
+  transition: box-shadow 0.3s;
+}
+
+.cardHighlight {
+  box-shadow: 0 0 0 3px #f53279;
+}
+
+.dateTile {
+  flex: none;
+  width: 72px;
+  height: 84px;
+  border-radius: 10px;
+  background: #e8f1fb;
+  color: #1a5fa8;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.85rem;
+}
+
+.dateTile strong {
+  font-size: 1.9rem;
+  line-height: 1.1;
+  color: #15589e;
+}
+
+.cardBody {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  color: #333;
+}
+
+.cardBody p {
+  margin: 0;
+}
+
+.cardPlace {
+  color: #9a4a0a;
+  font-weight: 800;
+  font-size: 1.05rem;
+}
+
+.cardBody h3 {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 500;
+  color: #1a1a2e;
+}
+
+.cardTime {
+  font-weight: 800;
+  color: #1a1a2e;
+}
+
+.cardMap {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: 4px;
+  color: #1a5fa8;
+  text-decoration: none;
+}
+
+.cardMap:hover {
+  text-decoration: underline;
+}
+
+.cardMap :global(.material-symbols-outlined) {
+  font-size: 1.15rem;
+}
+
+.cardOrg {
+  color: #555;
+  font-size: 0.95rem;
+}
+
+.rsvp {
+  align-self: flex-start;
+  margin-top: 4px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: #f53279;
+  color: #fff;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.cardPosters {
+  flex: none;
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+}
+
+.cardPosters button {
+  border: 0;
+  padding: 0;
+  background: none;
+  cursor: zoom-in;
+}
+
+.cardPosters img {
+  width: 92px;
+  height: 130px;
+  object-fit: cover;
+  border-radius: 6px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+@media (max-width: 700px) {
+  .card {
+    flex-wrap: wrap;
+    padding: 14px;
+    gap: 12px;
+  }
+
+  .dateTile {
+    width: 60px;
+    height: 72px;
+  }
+
+  .cardBody {
+    flex-basis: calc(100% - 80px);
+  }
+
+  .cardPosters {
+    width: 100%;
+    overflow-x: auto;
+  }
+}
+
+.submitSection {
+  padding-bottom: 64px;
+}
+
+.submitSection h2 {
+  font-size: 1.5rem;
+  color: #1a1a2e;
+  margin: 0 0 8px;
+}
+
+.submitSection > p {
+  color: #445;
+  margin: 0 0 16px;
+}
+
+.submitForm {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
+  gap: 14px;
+  padding: 20px;
+  border-radius: 14px;
+  background: #f4f6fb;
+}
+
+.submitForm label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-weight: 600;
+  font-size: 0.92rem;
+}
+
+.submitForm input,
+.submitForm select {
+  font: inherit;
+  font-weight: 400;
+  font-size: 16px;
+  padding: 10px 12px;
+  border: 1px solid #c8d3e3;
+  border-radius: 8px;
+  background: #fff;
+}
+
+.wide {
+  grid-column: 1 / -1;
+}
+
+.honeypot {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+}
+
+.formError {
+  color: #c0143c;
+  font-weight: 600;
+  margin: 0;
+}
+
+.formDone {
+  padding: 20px;
+  border-radius: 12px;
+  background: #e8f5ee;
+  color: #11653d;
+  font-weight: 700;
+}
+
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  background: rgba(1, 10, 30, 0.95);
+  display: flex;
+  flex-direction: column;
+}
+
+.lbBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 16px;
+  color: #fff;
+}
+
+.lbScroll {
+  flex: 1;
+  overflow: auto;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 0 12px 20px;
+}
+
+.lbScroll img {
+  max-width: min(900px, 100%);
+  height: auto;
+}
+
+.lbClose,
+.lbNav {
+  border: 0;
+  background: rgba(255, 255, 255, 0.14);
+  color: #fff;
+  border-radius: 50%;
+  width: 46px;
+  height: 46px;
+  font-size: 1.9rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.lbNav {
+  position: absolute;
+  top: 50%;
+}
+
+.lbPrev {
+  left: 10px;
+}
+
+.lbNext {
+  right: 10px;
+}
