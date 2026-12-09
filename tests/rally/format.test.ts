@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { COMING_SOON, dateBlock, formatRallyTime, localToUtcIso, mapsUrl } from "@/lib/rally/format";
+import { COMING_SOON, dateBlock, formatRallyTime, localToUtcIso, mapsUrl, splitOnline } from "@/lib/rally/format";
 
 describe("formatRallyTime", () => {
   it("shows the rally's own time zone (Pacific)", () => {
@@ -48,5 +48,15 @@ describe("utcToLocal", () => {
   it("shows a UTC instant as wall-clock time in the zone, for datetime-local inputs", () => {
     expect(utcToLocal("2026-12-12T19:00:00.000Z", "America/Chicago")).toBe("2026-12-12T13:00");
     expect(utcToLocal(null, "America/Chicago")).toBe("");
+  });
+});
+
+describe("splitOnline", () => {
+  it("separates rallies with no state (online) from in-person ones, keeping order", () => {
+    const list = [{ slug: "a", state: "MA" }, { slug: "online", state: "" }, { slug: "b", state: "TX" }];
+    expect(splitOnline(list)).toEqual({
+      online: [{ slug: "online", state: "" }],
+      inPerson: [{ slug: "a", state: "MA" }, { slug: "b", state: "TX" }],
+    });
   });
 });

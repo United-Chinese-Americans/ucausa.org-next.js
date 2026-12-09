@@ -64,3 +64,8 @@ export function utcToLocal(iso: string | null, timezone: string): string {
   for (const part of fmt.formatToParts(new Date(iso))) p[part.type] = part.value;
   return `${p.year}-${p.month}-${p.day}T${p.hour}:${p.minute}`;
 }
+
+/** Online events have no state; they are listed apart from in-person rallies. */
+export function splitOnline<T extends { state: string }>(rallies: T[]): { online: T[]; inPerson: T[] } {
+  return { online: rallies.filter((r) => !r.state), inPerson: rallies.filter((r) => r.state) };
+}

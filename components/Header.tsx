@@ -16,19 +16,22 @@ type NavItem = {
   href: string;
   external?: boolean;
   dropdown?: NavLink[];
+  /** Long label: may wrap onto two lines on narrower desktops. */
+  wrap?: boolean;
 };
 
 const NAV_ITEMS: NavItem[] = [
-  { label: "HOME", href: "/" },
   {
-    label: "12/12 RALLY",
+    label: "NATIONAL JACKY LIANG DAY",
     href: "/national-rally",
+    wrap: true,
     dropdown: [
       { label: "Rally Map & Posters", href: "/national-rally" },
       { label: "Photo Wall", href: "/national-rally-gallery-wall" },
       { label: "National Jacky Liang Day Sign Up", href: SIGN_UP_URL, external: true },
     ],
   },
+  { label: "HOME", href: "/" },
   {
     label: "ABOUT",
     href: "/about",
@@ -70,6 +73,16 @@ const NAV_ITEMS: NavItem[] = [
   { label: "EVENTS", href: "/events" },
   { label: "CONTACT US", href: "/contact" },
 ];
+
+/** Splits a long label before its last two words, e.g. "NATIONAL JACKY" / "LIANG DAY". */
+function WrappedLabel({ label }: { label: string }) {
+  const words = label.split(" ");
+  return (
+    <>
+      <span>{words.slice(0, -2).join(" ")}</span> <span>{words.slice(-2).join(" ")}</span>
+    </>
+  );
+}
 
 function cx(...classes: Array<string | false | undefined>) {
   return classes.filter(Boolean).join(" ");
@@ -120,7 +133,9 @@ export default function Header() {
                 key={item.label}
                 className={cx(styles.dropdown, openDropdowns.has(item.label) && styles.active)}
               >
-                <Link href={item.href}>{item.label}</Link>
+                <Link href={item.href} className={cx(item.wrap && styles.navWrap)}>
+                  {item.wrap ? <WrappedLabel label={item.label} /> : item.label}
+                </Link>
                 <span
                   className={styles.dropdownToggle}
                   onClick={(e) => {

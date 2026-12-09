@@ -314,7 +314,28 @@
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
 }
 
+/* Featured card (online meeting): poster fills the right half. */
+.cardFeatured .cardPosters {
+  flex: 0 0 50%;
+  justify-content: center;
+}
+
+.cardFeatured .cardPosters button {
+  width: 100%;
+}
+
+.cardFeatured .cardPosters img {
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  border-radius: 10px;
+}
+
 @media (max-width: 700px) {
+  .cardFeatured .cardPosters {
+    flex-basis: 100%;
+  }
+
   .card {
     flex-wrap: wrap;
     padding: 14px;
