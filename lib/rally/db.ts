@@ -5,6 +5,7 @@ import { Pool, type PoolClient } from "pg";
 // and locally (it uses Application Default Credentials and needs no proxy).
 
 let poolPromise: Promise<Pool> | null = null;
+let connector: Connector | null = null;
 
 function required(name: string): string {
   const value = process.env[name];
@@ -13,7 +14,7 @@ function required(name: string): string {
 }
 
 async function createPool(): Promise<Pool> {
-  const connector = new Connector();
+  connector ??= new Connector();
   const options = await connector.getOptions({
     instanceConnectionName: required("INSTANCE_CONNECTION_NAME"),
     ipType: IpAddressTypes.PUBLIC,
@@ -35,6 +36,14 @@ export function getPool(): Promise<Pool> {
     });
   }
   return poolPromise;
+}
+
+/** Ends the pool and the connector's background refresh, so scripts can exit. */
+export async function closeDb(): Promise<void> {
+  if (poolPromise) await (await poolPromise).end().catch(() => {});
+  poolPromise = null;
+  connector?.close();
+  connector = null;
 }
 
 export async function query<T>(sql: string, params: unknown[] = []): Promise<T[]> {

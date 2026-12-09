@@ -2,7 +2,7 @@
 // Usage: npm run db:migrate
 import { readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
-import { getPool, query, withTx } from "../lib/rally/db";
+import { closeDb, query, withTx } from "../lib/rally/db";
 
 async function main() {
   await query("create table if not exists schema_migrations (name text primary key, applied_at timestamptz not null default now())");
@@ -20,7 +20,7 @@ async function main() {
     console.log(`applied ${file}`);
   }
   console.log("migrations up to date");
-  await (await getPool()).end();
+  await closeDb();
 }
 
 main().catch((err) => {

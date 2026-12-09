@@ -1,6 +1,6 @@
 // Upserts lib/rally/seed-data.ts into the rallies table (matched by slug) and replaces
 // each seeded rally's posters. Safe to run repeatedly. Usage: npm run db:seed
-import { getPool, withTx } from "../lib/rally/db";
+import { closeDb, withTx } from "../lib/rally/db";
 import { SEED_RALLIES } from "../lib/rally/seed-data";
 import { publicUrl } from "../lib/rally/public-url";
 
@@ -38,7 +38,7 @@ async function main() {
     }
   });
   console.log(`seeded ${SEED_RALLIES.length} rallies`);
-  await (await getPool()).end();
+  await closeDb();
 }
 
 main().catch((err) => {

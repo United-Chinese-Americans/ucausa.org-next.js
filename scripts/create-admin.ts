@@ -1,6 +1,6 @@
 // Creates an admin account, or resets its password if it exists, and prints a
 // temporary password. Usage: npm run admin:create -- someone@example.com "Name"
-import { getPool, query } from "../lib/rally/db";
+import { closeDb, query } from "../lib/rally/db";
 import { hashPassword, randomPassword } from "../lib/rally/auth";
 
 async function main() {
@@ -17,7 +17,7 @@ async function main() {
     [email, await hashPassword(password), name],
   );
   console.log(`${email}  temporary password: ${password}`);
-  await (await getPool()).end();
+  await closeDb();
 }
 
 main().catch((err) => {
