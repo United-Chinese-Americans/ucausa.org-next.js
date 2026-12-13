@@ -16,7 +16,7 @@ export const metadata: Metadata = {
 };
 
 // Same file as the home page hero, so both show the latest national poster.
-const COVER = "/assets/jacky_liang_day.png";
+const COVER = "/assets/jacky_liang_day_1212_405d5a97.webp";
 
 export default async function NationalRallyPage() {
   const rallies = await listPublishedRallies();

@@ -369,3 +369,37 @@ a.heroSlideButton {
     gap: 15px;
   }
 }
+
+/* Keep the full rally artwork clear of the fixed header and the home page buttons. */
+.heroSection:has(.heroSlideContain) .heroSlideContain {
+  top: 88px;
+  bottom: 12px;
+}
+
+.heroSection:has(.heroSlideContain) .heroBottomContent {
+  left: clamp(24px, 5vw, 100px);
+  max-width: min(600px, calc(45vw - 22vh - 16px));
+}
+
+@media (max-width: 1199px), (max-aspect-ratio: 6/5) {
+  .heroSection:has(.heroSlideContain) {
+    height: 100svh;
+    min-height: 680px;
+  }
+
+  .heroSection:has(.heroSlideContain) .heroSlideContain {
+    bottom: 164px;
+  }
+
+  .heroSection:has(.heroSlideContain) .heroBottomContent {
+    inset: auto 16px 20px;
+    max-width: 600px;
+    margin-inline: auto;
+    text-align: center;
+  }
+
+  .heroSection:has(.heroSlideContain) .heroBottomContent p {
+    font-size: 1rem;
+    margin-bottom: 14px;
+  }
+}

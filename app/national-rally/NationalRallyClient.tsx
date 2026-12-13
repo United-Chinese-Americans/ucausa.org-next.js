@@ -26,8 +26,8 @@ export type CardRally = {
   posters: string[];
 };
 
-/** https://youtu.be/26mtBejSPsM, shown above the map. */
-const VIDEO_ID = "26mtBejSPsM";
+/** https://youtu.be/jzQi09FICck, shown above the map. */
+const VIDEO_ID = "jzQi09FICck";
 
 export default function NationalRallyClient({ rallies }: { rallies: CardRally[] }) {
   const [lightbox, setLightbox] = useState<{ urls: string[]; index: number } | null>(null);
@@ -69,7 +69,7 @@ export default function NationalRallyClient({ rallies }: { rallies: CardRally[] 
         <p className={styles.sectionHint}>Move your mouse over the map to zoom in, then point at a city to see its poster. Click to keep it open. On a phone, tap a city. / 鼠标移到地图上可放大，点击城市查看海报</p>
         <RallyMap rallies={mapRallies} onOpenPoster={openPoster} onSelectCity={selectCity} />
       </section>
-      <RallyDirectory rallies={rallies} highlight={highlight} onOpenPoster={openPoster} onSelectCity={selectCity} />
+      <RallyDirectory rallies={rallies} highlight={highlight} onOpenPoster={openPoster} />
       {lightbox && (
         <PosterLightbox
           urls={lightbox.urls}

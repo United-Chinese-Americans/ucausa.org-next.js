@@ -179,87 +179,18 @@
   border: 0;
 }
 
-/* Rally table: 7 rows show, the rest scroll (RallyDirectory sets the exact height;
-   this is the fallback before it runs). */
-.scheduleScroll {
-  --row: 46px;
-  position: relative;
-  max-height: calc(var(--row) * 8 + 2px);
-  overflow-y: auto;
+.scheduleFrame {
+  display: block;
+  width: 100%;
+  height: clamp(360px, 65vh, 680px);
   border: 1px solid #e3e8f0;
   border-radius: 12px;
   background: #fff;
 }
 
-.schedule {
-  width: 100%;
-  border-collapse: collapse;
-  font-size: 0.95rem;
-}
-
-.schedule thead th {
-  position: sticky;
-  top: 0;
-  z-index: 1;
-  background: #15589e;
-  color: #fff;
-  text-align: left;
-  font-weight: 700;
-}
-
-.schedule th,
-.schedule td {
-  height: var(--row);
-  padding: 0 14px;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  border-bottom: 1px solid #eef1f6;
-}
-
-.schedule td:last-child {
-  max-width: 420px;
-}
-
-.schedule tbody tr {
-  cursor: pointer;
-}
-
-.schedule tbody tr:nth-child(even) {
-  background: #f7f9fc;
-}
-
-.schedule tbody tr:hover {
-  background: #e8f1fb;
-}
-
-.schedule tbody th {
-  text-align: left;
-  font-weight: 700;
-}
-
-.schedule tbody th a {
+.scheduleLink {
   color: #15589e;
-  text-decoration: none;
-}
-
-@media (max-width: 600px) {
-  .scheduleScroll {
-    --row: 54px;
-  }
-
-  /* Phones: venue wraps under the date rather than pushing the table wide. */
-  .schedule th,
-  .schedule td {
-    white-space: normal;
-    padding: 6px 10px;
-    font-size: 0.85rem;
-  }
-
-  .schedule th:nth-child(3),
-  .schedule td:nth-child(3) {
-    display: none;
-  }
+  text-decoration: underline;
 }
 
 .filters {

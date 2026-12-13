@@ -19,7 +19,7 @@ type Slide = {
 
 const SLIDES: Slide[] = [
   {
-    src: "/assets/jacky_liang_day.png",
+    src: "/assets/jacky_liang_day_1212_405d5a97.webp",
     fit: "contain",
     showTitle: false,
     href: "/national-rally",
