@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import type { CardRally } from "./NationalRallyClient";
 import { splitOnline } from "@/lib/rally/format";
 import styles from "./NationalRally.module.css";
@@ -9,14 +9,35 @@ type Props = {
   rallies: CardRally[];
   highlight: string | null;
   onOpenPoster: (urls: string[], index: number) => void;
+  /** Scrolls to a rally's card. */
+  onSelectCity: (slug: string) => void;
 };
+
+/** Rows the rally table shows before it scrolls. */
+const SCHEDULE_ROWS = 7;
 
 export default function RallyDirectory({
   rallies,
   highlight,
   onOpenPoster,
+  onSelectCity,
 }: Props) {
   const [state, setState] = useState("");
+  const scheduleRef = useRef<HTMLDivElement>(null);
+
+  // The rally table shows 7 rows, then scrolls: cut it off where the 8th row starts.
+  useEffect(() => {
+    const box = scheduleRef.current;
+    if (!box) return;
+    const fit = () => {
+      const eighth = box.querySelectorAll("tbody tr")[SCHEDULE_ROWS];
+      box.style.maxHeight = eighth instanceof HTMLElement ? `${eighth.offsetTop + 1}px` : "";
+    };
+    fit();
+    const ro = new ResizeObserver(fit);
+    ro.observe(box);
+    return () => ro.disconnect();
+  }, [rallies]);
   const [search, setSearch] = useState("");
 
   const { online, inPerson } = useMemo(() => splitOnline(rallies), [rallies]);
@@ -51,6 +72,48 @@ export default function RallyDirectory({
               />
             ))}
           </ul>
+        </section>
+      )}
+      {inPerson.length > 0 && (
+        <section className={styles.directory} id="schedule">
+          <h2 className={styles.sectionTitle}>
+            <span>集会一览</span> All rallies at a glance
+          </h2>
+          <p className={styles.sectionHint}>Click a row for the full details and poster. / 点击查看详情和海报</p>
+          <div ref={scheduleRef} className={styles.scheduleScroll} tabIndex={0} aria-label="All rallies, scrollable">
+            <table className={styles.schedule}>
+              <thead>
+                <tr>
+                  <th scope="col">City / 城市</th>
+                  <th scope="col">Date &amp; time / 时间</th>
+                  <th scope="col">Venue / 地点</th>
+                </tr>
+              </thead>
+              <tbody>
+                {inPerson.map((r) => (
+                  <tr key={r.slug} onClick={() => onSelectCity(r.slug)}>
+                    <th scope="row">
+                      <a
+                        href={`#rally-${r.slug}`}
+                        onClick={(e) => {
+                          e.preventDefault();
+                          e.stopPropagation();
+                          onSelectCity(r.slug);
+                        }}
+                      >
+                        {r.city}
+                        {r.state ? `, ${r.state}` : ""}
+                      </a>
+                    </th>
+                    <td>{r.whenText}</td>
+                    <td title={r.venueName ?? r.venueAddress ?? undefined}>
+                      {r.venueName ?? r.venueAddress ?? "Details coming soon / 详情即将公布"}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
         </section>
       )}
       <section className={styles.directory} id="directory">
@@ -158,12 +221,6 @@ function RallyCard({ r, highlight, onOpenPoster, featured }: CardProps) {
           >
             RSVP / 报名
           </a>
-        )}
-        {!r.contact && (
-          <p className={styles.cardOrg}>
-            Questions: <a href="mailto:info@ucausa.org">info@ucausa.org</a> ·
-            304-362-9935
-          </p>
         )}
       </div>
       {r.posters.length > 0 && (

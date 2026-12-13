@@ -15,7 +15,8 @@ export const metadata: Metadata = {
     "Find a National Jacky Liang Day rally near you: cities, times, venues and official posters for the 12/12 nationwide commemoration.",
 };
 
-const COVER = "https://storage.googleapis.com/objects.ucausa.org/national-jacky-liang-day-posters/cover.png";
+// Same file as the home page hero, so both show the latest national poster.
+const COVER = "/assets/jacky_liang_day.png";
 
 export default async function NationalRallyPage() {
   const rallies = await listPublishedRallies();

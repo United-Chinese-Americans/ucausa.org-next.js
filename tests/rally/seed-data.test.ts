@@ -11,17 +11,19 @@ const BUCKET_POSTERS = [
 ];
 
 // Cities printed on the national poster (public/assets/jacky_liang_day.png).
-// "New Jersey" is covered by the individual NJ towns; "Silicon Valley" by San José.
+// Cherry Hill is not on the poster but is kept (its rally is on Dec 19).
 const POSTER_CITIES = [
   "Seattle", "Portland", "Salt Lake City", "Denver", "San Francisco", "Los Angeles", "San Diego",
   "Oakland", "Dublin", "Fremont", "Cupertino", "San José", "Dallas", "Austin", "Houston",
-  "Iowa City", "Twin Cities", "St. Paul", "Madison", "Chicago", "Grand Rapids", "Cleveland",
-  "Pittsburgh", "Albany", "Boston", "New York City", "Philadelphia", "Washington", "Raleigh-Durham",
+  "Iowa City", "Minneapolis", "St. Paul", "Madison", "Chicago", "Grand Rapids", "Cleveland",
+  "Pittsburgh", "Albany", "Boston", "New York City", "Philadelphia", "Washington", "Raleigh",
   "Charlotte", "Columbia", "Atlanta", "Orlando", "Miami", "Memphis", "Columbus", "Cincinnati",
-  "Livingston", "Princeton", "Cherry Hill",
+  "Livingston", "Princeton", "Cherry Hill", "Silicon Valley", "Irvine", "Phoenix", "Des Moines",
+  "Wichita", "Kansas City", "Richmond Heights", "Indianapolis", "Detroit", "Buffalo", "Burlington",
+  "Westchester", "Nassau County", "Millburn", "Cary", "Tampa", "Hawaii",
 ];
 
-const BAY_AREA = ["Oakland", "Dublin", "Fremont", "Cupertino", "San José", "San Francisco"];
+const BAY_AREA = ["Oakland", "Dublin", "Fremont", "Cupertino", "San José", "San Francisco", "Silicon Valley"];
 
 describe("SEED_RALLIES", () => {
   it("includes every city on the national poster", () => {

@@ -2,6 +2,7 @@ import { randomUUID } from "node:crypto";
 import { cached, invalidate } from "./cache";
 import { query } from "./db";
 import { localToUtcIso } from "./format";
+import { geocodeRally } from "./geocode";
 import { deletePublic, deleteStaging, publish, signRead, signUpload, stagingExists, type SignedUpload } from "./storage";
 import type { Poster, Rally, RallyWithPosters } from "./types";
 import type { RallySubmissionInput } from "./validate";
@@ -85,12 +86,14 @@ export async function createSubmission(
   ipHash: string,
 ): Promise<{ rallyId: number; posterUpload?: SignedUpload }> {
   const slug = `sub-${randomUUID().slice(0, 8)}`;
+  // Look up the map dot now, so the rally is on the map as soon as an admin publishes it.
+  const at = await geocodeRally(input);
   const [row] = await query<{ id: number }>(
     `insert into rallies (slug, city, state, starts_at, timezone, venue_address, contact, rsvp_url,
-       status, submitted_by_contact, submitted_ip_hash)
-     values ($1,$2,$3,$4,$5,$6,$7,$8,'pending',$7,$9) returning id`,
+       status, submitted_by_contact, submitted_ip_hash, lat, lng)
+     values ($1,$2,$3,$4,$5,$6,$7,$8,'pending',$7,$9,$10,$11) returning id`,
     [slug, input.city, input.state, localToUtcIso(input.startsAtLocal, input.timezone), input.timezone,
-     input.venueAddress, input.organizerContact, input.rsvpUrl, ipHash],
+     input.venueAddress, input.organizerContact, input.rsvpUrl, ipHash, at?.lat ?? null, at?.lng ?? null],
   );
   if (!input.hasPoster || !input.posterType) return { rallyId: row.id };
   const stagingPath = `posters/${randomUUID()}.${EXT[input.posterType]}`;
@@ -119,6 +122,11 @@ export type RallyEditInput = {
 
 /** Creates or updates a rally from the admin form; returns its id. */
 export async function upsertRally(input: RallyEditInput): Promise<number> {
+  // Blank latitude/longitude: look them up from the venue or city so the rally gets a dot.
+  if (input.lat === null || input.lng === null) {
+    const at = await geocodeRally(input);
+    if (at) input = { ...input, lat: at.lat, lng: at.lng };
+  }
   const startsAt = input.startsAtLocal ? localToUtcIso(input.startsAtLocal, input.timezone) : null;
   const values = [
     input.city, input.state, input.regionLabel, input.lat, input.lng, startsAt, input.timezone, input.timeNote,

@@ -28,6 +28,8 @@ const ET = "America/New_York";
 const CT = "America/Chicago";
 const MT = "America/Denver";
 const PT = "America/Los_Angeles";
+const AZ = "America/Phoenix";
+const HT = "Pacific/Honolulu";
 
 /** For rallies whose posters give different times. */
 const SEE_POSTERS = "Sat, Dec 12 · see posters for time / 时间见海报";
@@ -38,6 +40,7 @@ export const SEED_RALLIES: SeedRally[] = [
   // West
   { slug: "seattle", city: "Seattle", state: "WA", lat: 47.6062, lng: -122.3321, timezone: PT, posters: [] },
   { slug: "portland", city: "Portland", state: "OR", lat: 45.5152, lng: -122.6784, timezone: PT, posters: [] },
+  { slug: "phoenix", city: "Phoenix", state: "AZ", lat: 33.4484, lng: -112.074, timezone: AZ, posters: [] },
   { slug: "salt-lake-city", city: "Salt Lake City", state: "UT", lat: 40.7608, lng: -111.891, timezone: MT, posters: [] },
   { slug: "denver", city: "Denver", state: "CO", lat: 39.7392, lng: -104.9903, timezone: MT, posters: [] },
   {
@@ -71,12 +74,16 @@ export const SEED_RALLIES: SeedRally[] = [
     venueAddress: "200 E. Santa Clara St., San José, CA 95113", organizer: "SVCA",
   },
   {
+    ...BAY, slug: "silicon-valley", city: "Silicon Valley", state: "CA", lat: 37.3688, lng: -122.0363,
+  },
+  {
     slug: "los-angeles", city: "Los Angeles", state: "CA", lat: 34.0537, lng: -118.2428, timezone: PT,
     startsAt: "2026-12-12T11:00:00-08:00", venueName: "Los Angeles City Hall / Grand Park",
     venueAddress: "200 N Spring St, Los Angeles, CA 90012",
     organizer: "United Chinese Americans (UCA) with CCBALA, Chinese American Federation, Roundtable of Chinese American Organizations, IAPAC. Free shuttle 10am–1pm from Superco (Monterey Park), Shunfat (San Gabriel), Golden Dragon (Chinatown).",
     posters: ["losangeles1.jpg"],
   },
+  { slug: "irvine", city: "Irvine", state: "CA", lat: 33.6846, lng: -117.8265, timezone: PT, posters: [] },
   { slug: "san-diego", city: "San Diego", state: "CA", lat: 32.7157, lng: -117.1611, timezone: PT, posters: [] },
 
   // Texas
@@ -110,7 +117,8 @@ export const SEED_RALLIES: SeedRally[] = [
     organizer: "United Chinese Americans, Iowa City Area Chinese Association, Chinese Church of Iowa City, APAPA Eastern Iowa",
     posters: ["iowa-city2.jpg", "iowa-city1.jpg"],
   },
-  { slug: "twin-cities", city: "Twin Cities", state: "MN", lat: 44.9778, lng: -93.265, timezone: CT, posters: [] },
+  { slug: "des-moines", city: "Des Moines", state: "IA", lat: 41.5868, lng: -93.625, timezone: CT, posters: [] },
+  { slug: "twin-cities", city: "Minneapolis", state: "MN", lat: 44.9778, lng: -93.265, timezone: CT, posters: [] },
   { slug: "st-paul", city: "St. Paul", state: "MN", lat: 44.9537, lng: -93.09, timezone: CT, posters: [] },
   { slug: "madison", city: "Madison", state: "WI", lat: 43.0731, lng: -89.4012, timezone: CT, posters: [] },
   {
@@ -120,6 +128,11 @@ export const SEED_RALLIES: SeedRally[] = [
     organizer: "Chinese American Association of Greater Chicago (CAAGC), UCA Illinois and Chicago community organizations",
     posters: ["chicago3.jpg", "chicago1.jpg", "chicago2.jpg"],
   },
+  { slug: "wichita", city: "Wichita", state: "KS", lat: 37.6872, lng: -97.3301, timezone: CT, posters: [] },
+  { slug: "kansas-city", city: "Kansas City", state: "MO", lat: 39.0997, lng: -94.5786, timezone: CT, posters: [] },
+  { slug: "richmond-heights-mo", city: "Richmond Heights", state: "MO", lat: 38.6287, lng: -90.3196, timezone: CT, posters: [] },
+  { slug: "indianapolis", city: "Indianapolis", state: "IN", lat: 39.7684, lng: -86.1581, timezone: ET, posters: [] },
+  { slug: "detroit", city: "Detroit", state: "MI", lat: 42.3314, lng: -83.0458, timezone: ET, posters: [] },
   { slug: "grand-rapids", city: "Grand Rapids", state: "MI", lat: 42.9634, lng: -85.6681, timezone: ET, posters: [] },
   { slug: "cleveland", city: "Cleveland", state: "OH", lat: 41.4993, lng: -81.6944, timezone: ET, posters: [] },
   { slug: "columbus", city: "Columbus", state: "OH", lat: 39.9612, lng: -82.9988, timezone: ET, posters: [] },
@@ -128,6 +141,8 @@ export const SEED_RALLIES: SeedRally[] = [
 
   // Northeast
   { slug: "pittsburgh", city: "Pittsburgh", state: "PA", lat: 40.4406, lng: -79.9959, timezone: ET, posters: [] },
+  { slug: "buffalo", city: "Buffalo", state: "NY", lat: 42.8864, lng: -78.8784, timezone: ET, posters: [] },
+  { slug: "burlington-vt", city: "Burlington", state: "VT", lat: 44.4759, lng: -73.2121, timezone: ET, posters: [] },
   { slug: "albany", city: "Albany", state: "NY", lat: 42.6526, lng: -73.7562, timezone: ET, posters: [] },
   {
     slug: "boston", city: "Boston", state: "MA", lat: 42.3505, lng: -71.0603, timezone: ET,
@@ -136,6 +151,8 @@ export const SEED_RALLIES: SeedRally[] = [
     organizer: "New England Chinese American Alliance, United Chinese Americans, APAPA and Greater Boston community organizations",
     posters: ["boston1.jpg"],
   },
+  { slug: "westchester", city: "Westchester", state: "NY", lat: 41.034, lng: -73.7629, timezone: ET, posters: [] },
+  { slug: "nassau-county", city: "Nassau County", state: "NY", lat: 40.7493, lng: -73.6407, timezone: ET, posters: [] },
   { slug: "new-york-city", city: "New York City", state: "NY", lat: 40.7128, lng: -74.006, timezone: ET, posters: [] },
   {
     slug: "livingston-nj", city: "Livingston", state: "NJ", lat: 40.7959, lng: -74.3149, timezone: ET,
@@ -144,6 +161,7 @@ export const SEED_RALLIES: SeedRally[] = [
     organizer: "Livingston Chinese Association (supported by Livingston Township)",
     posters: ["livingston-nj1.png"],
   },
+  { slug: "millburn-nj", city: "Millburn", state: "NJ", lat: 40.7248, lng: -74.3238, timezone: ET, posters: [] },
   {
     slug: "princeton-nj", city: "Princeton", state: "NJ", lat: 40.3502, lng: -74.6597, timezone: ET,
     startsAt: "2026-12-12T13:00:00-05:00", timeNote: "Sat, Dec 12 · 1:00–2:00 PM EST",
@@ -166,7 +184,8 @@ export const SEED_RALLIES: SeedRally[] = [
   },
 
   // Southeast
-  { slug: "raleigh-durham", city: "Raleigh-Durham", state: "NC", lat: 35.8992, lng: -78.8636, timezone: ET, posters: [] },
+  { slug: "raleigh-durham", city: "Raleigh", state: "NC", lat: 35.7796, lng: -78.6382, timezone: ET, posters: [] },
+  { slug: "cary-nc", city: "Cary", state: "NC", lat: 35.7915, lng: -78.7811, timezone: ET, posters: [] },
   { slug: "charlotte", city: "Charlotte", state: "NC", lat: 35.2271, lng: -80.8431, timezone: ET, posters: [] },
   { slug: "columbia", city: "Columbia", state: "SC", lat: 34.0007, lng: -81.0348, timezone: ET, posters: [] },
   {
@@ -176,7 +195,11 @@ export const SEED_RALLIES: SeedRally[] = [
     organizer: "Atlanta Chinese American community organizations", posters: ["atlanta1.jpg"],
   },
   { slug: "orlando", city: "Orlando", state: "FL", lat: 28.5384, lng: -81.3789, timezone: ET, posters: [] },
+  { slug: "tampa", city: "Tampa", state: "FL", lat: 27.9506, lng: -82.4572, timezone: ET, posters: [] },
   { slug: "miami", city: "Miami", state: "FL", lat: 25.7617, lng: -80.1918, timezone: ET, posters: [] },
+
+  // Hawaii
+  { slug: "hawaii", city: "Hawaii", state: "HI", lat: 21.3069, lng: -157.8583, timezone: HT, posters: [] },
 
   // Online
   {

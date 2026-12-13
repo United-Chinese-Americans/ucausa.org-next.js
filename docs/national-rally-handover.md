@@ -45,7 +45,8 @@ Open **Rallies**.
   - **Date & time** is the local time at the rally. Pick the right **time zone**.
   - **Time text** is optional. When you fill it in, it is shown instead of the time, for example "Sat, Dec 12 · 2:00–4:00 PM EST" or "see posters for time". Leave it empty to show the date and time above.
   - **Venue address** becomes a Google Maps link on the page.
-  - **Latitude / Longitude** place the dot on the map. Copy them from Google Maps: right-click the spot and click the numbers.
+  - **Latitude / Longitude** place the dot on the map. Leave them blank and the site looks them up from the venue address (or the city) when you save; rallies sent in through the form get looked up the same way. To place a dot exactly, copy the numbers from Google Maps: right-click the spot and click the numbers.
+  - **State** can be a US state or a Canadian province ("ON", "Ontario", or just "Canada"). Alaska and Canadian rallies show on the map too.
   - **Region group**: rallies with the same group (for example "Bay Area") share one marker on the map. "Bay Area" cities also appear in the zoomed Bay Area box.
 - **Posters**: in the edit form, use **Upload poster…** for a JPG, PNG or WEBP file. Or paste a link to an image that's already online and tap **Add link**. The first poster is shown first. **Remove** takes a poster off the page.
 - **Hide** takes a rally off the public page without deleting it. **Delete** removes it permanently.

@@ -6,6 +6,11 @@
   padding: 12px;
 }
 
+/* The popup is positioned in percentages of this box, which is exactly the map's size. */
+.stage {
+  position: relative;
+}
+
 .svg {
   display: block;
   width: 100%;
@@ -13,11 +18,19 @@
   overflow: visible;
 }
 
+/* Zoomed in, the map would otherwise spill over the page. */
+.svgZoomed {
+  overflow: hidden;
+  cursor: zoom-in;
+}
+
 .stateOn,
 .stateOff {
   stroke: #fff;
   stroke-width: 0.9;
   stroke-linejoin: round;
+  /* Outlines stay thin however far the map zooms in. */
+  vector-effect: non-scaling-stroke;
 }
 
 .stateOn {
@@ -32,6 +45,7 @@
   fill: none;
   stroke: #fff;
   stroke-width: 0.8;
+  vector-effect: non-scaling-stroke;
   opacity: 0.85;
   pointer-events: none;
 }
@@ -75,6 +89,18 @@
   fill: #0b2650;
   stroke: #33507e;
   stroke-width: 1;
+}
+
+/* "CANADA" across the top, north of the border; pink when a rally is there. */
+.country {
+  fill: #5d7fb0;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.3em;
+}
+
+.countryOn {
+  fill: #f53279;
 }
 
 .insetTitle {

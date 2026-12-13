@@ -139,8 +139,8 @@ export default function RallyManager() {
             <label className={styles.wide}>Organizers<textarea rows={2} value={form.organizer} onChange={set("organizer")} /></label>
             <label>Contact<input value={form.contact} onChange={set("contact")} /></label>
             <label>RSVP link<input value={form.rsvpUrl} onChange={set("rsvpUrl")} placeholder="https://" /></label>
-            <label>Latitude (map dot)<input value={form.lat} onChange={set("lat")} placeholder="42.65" /></label>
-            <label>Longitude (map dot)<input value={form.lng} onChange={set("lng")} placeholder="-73.75" /></label>
+            <label>Latitude (map dot)<input value={form.lat} onChange={set("lat")} placeholder="Blank: found from the address" /></label>
+            <label>Longitude (map dot)<input value={form.lng} onChange={set("lng")} placeholder="Blank: found from the address" /></label>
             <div className={`${styles.actions} ${styles.wide}`}>
               <button type="submit" className={styles.primary} disabled={busy}>Save</button>
               <button type="button" className={styles.secondary} onClick={() => setForm(null)}>Close</button>
