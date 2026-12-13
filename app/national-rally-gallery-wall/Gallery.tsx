@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { PublicPhoto } from "@/lib/rally/photos";
 import PhotoLightbox from "./PhotoLightbox";
 import styles from "./Gallery.module.css";
@@ -8,7 +8,9 @@ import styles from "./Gallery.module.css";
 const PAGE = 30;
 const REFRESH_MS = 60_000;
 
-async function fetchPhotos(city: string, before?: number): Promise<{ photos: PublicPhoto[]; cities: string[] }> {
+type PhotosResponse = { photos: PublicPhoto[]; cities: string[]; counts: Record<string, number> };
+
+async function fetchPhotos(city: string, before?: number): Promise<PhotosResponse> {
   const params = new URLSearchParams({ limit: String(PAGE) });
   if (city) params.set("city", city);
   if (before) params.set("before", String(before));
@@ -17,10 +19,22 @@ async function fetchPhotos(city: string, before?: number): Promise<{ photos: Pub
   return res.json();
 }
 
-export default function Gallery({ initialPhotos, initialCities }: { initialPhotos: PublicPhoto[]; initialCities: string[] }) {
+type Props = {
+  initialPhotos: PublicPhoto[];
+  /** The city shown, "" for all; the map above can change it too. */
+  city: string;
+  onCity: (city: string) => void;
+  /** Approved photos per city; the city buttons follow it, most photos first. */
+  counts: Record<string, number>;
+  onCounts: (counts: Record<string, number>) => void;
+};
+
+export default function Gallery({ initialPhotos, city, onCity, counts, onCounts }: Props) {
   const [photos, setPhotos] = useState(initialPhotos);
-  const [cities, setCities] = useState(initialCities);
-  const [city, setCity] = useState("");
+  const cities = useMemo(
+    () => Object.keys(counts).sort((a, b) => counts[b] - counts[a] || a.localeCompare(b)),
+    [counts],
+  );
   const [hasMore, setHasMore] = useState(initialPhotos.length === PAGE);
   const [loading, setLoading] = useState(false);
   const [fresh, setFresh] = useState<PublicPhoto[]>([]);
@@ -31,13 +45,21 @@ export default function Gallery({ initialPhotos, initialCities }: { initialPhoto
     try {
       const data = await fetchPhotos(nextCity);
       setPhotos(data.photos);
-      setCities(data.cities);
+      onCounts(data.counts);
       setHasMore(data.photos.length === PAGE);
       setFresh([]);
     } finally {
       setLoading(false);
     }
-  }, []);
+  }, [onCounts]);
+
+  // Load the wall again whenever the city changes, here or on the map.
+  const shownCity = useRef(city);
+  useEffect(() => {
+    if (shownCity.current === city) return;
+    shownCity.current = city;
+    load(city);
+  }, [city, load]);
 
   // Check for newly approved photos every minute without moving what people are looking at.
   useEffect(() => {
@@ -46,13 +68,13 @@ export default function Gallery({ initialPhotos, initialCities }: { initialPhoto
         const data = await fetchPhotos(city);
         const newestShown = photos[0]?.id ?? 0;
         setFresh(data.photos.filter((p) => p.id > newestShown));
-        setCities(data.cities);
+        onCounts(data.counts);
       } catch {
         /* try again next time */
       }
     }, REFRESH_MS);
     return () => clearInterval(id);
-  }, [city, photos]);
+  }, [city, photos, onCounts]);
 
   async function loadMore() {
     const last = photos[photos.length - 1];
@@ -67,20 +89,15 @@ export default function Gallery({ initialPhotos, initialCities }: { initialPhoto
     }
   }
 
-  function chooseCity(next: string) {
-    setCity(next);
-    load(next);
-  }
-
   return (
     <section className={styles.gallerySection} id="photos">
       {cities.length > 0 && (
         <div className={styles.filters} role="group" aria-label="Filter by city">
-          <button type="button" className={city === "" ? styles.chipActive : styles.chip} onClick={() => chooseCity("")}>
+          <button type="button" className={city === "" ? styles.chipActive : styles.chip} onClick={() => onCity("")}>
             All / 全部
           </button>
           {cities.map((c) => (
-            <button key={c} type="button" className={city === c ? styles.chipActive : styles.chip} onClick={() => chooseCity(c)}>
+            <button key={c} type="button" className={city === c ? styles.chipActive : styles.chip} onClick={() => onCity(c)}>
               {c}
             </button>
           ))}

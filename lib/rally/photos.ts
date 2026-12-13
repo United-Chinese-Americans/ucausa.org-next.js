@@ -92,13 +92,23 @@ export function listApproved(opts: { city?: string; before?: number; limit?: num
   });
 }
 
-export function listApprovedCities(): Promise<string[]> {
+/** Approved photos per city, most photos first. */
+export function approvedCityCounts(): Promise<{ city: string; count: number }[]> {
   return cached("photos:cities", 60_000, async () => {
-    const rows = await query<{ city: string }>(
-      "select city from photos where status = 'approved' group by city order by count(*) desc, city",
+    const rows = await query<{ city: string; count: string }>(
+      "select city, count(*) as count from photos where status = 'approved' group by city order by count(*) desc, city",
     );
-    return rows.map((r) => r.city);
+    return rows.map((r) => ({ city: r.city, count: Number(r.count) }));
   });
+}
+
+export async function listApprovedCities(): Promise<string[]> {
+  return (await approvedCityCounts()).map((r) => r.city);
+}
+
+/** Photo counts keyed by city name, for the photo wall map. */
+export async function approvedCountsByCity(): Promise<Record<string, number>> {
+  return Object.fromEntries((await approvedCityCounts()).map((r) => [r.city, r.count]));
 }
 
 export async function pendingCount(): Promise<number> {

@@ -21,9 +21,25 @@ export type MapRally = {
 
 type Props = {
   rallies: MapRally[];
-  onOpenPoster: (urls: string[], index: number) => void;
+  onOpenPoster?: (urls: string[], index: number) => void;
   onSelectCity?: (slug: string) => void;
+  /**
+   * Photo mode (the photo wall): approved photos per city name. Labels show the count,
+   * and clicking a city calls `onPickCity` instead of showing its poster.
+   */
+  photoCounts?: Record<string, number>;
+  onPickCity?: (city: string) => void;
 };
+
+/** The distinct cities of some rallies, in order. */
+const citiesOf = (rallies: MapRally[]) => [...new Set(rallies.map((r) => r.city))];
+
+/** Photo mode labels end in the photo count, " · 12"; nothing without photos. */
+function countSuffix(counts: Record<string, number> | undefined, rallies: MapRally[]): string {
+  if (!counts) return "";
+  const n = citiesOf(rallies).reduce((sum, c) => sum + (counts[c] ?? 0), 0);
+  return n > 0 ? ` · ${n}` : "";
+}
 
 const LEFT_X = -60;
 const RIGHT_X = 978;
@@ -77,7 +93,7 @@ function spread(values: number[], gap: number, min: number, max: number): number
   return out;
 }
 
-function layout(rallies: MapRally[]): Placed[] {
+function layout(rallies: MapRally[], suffix: (rallies: MapRally[]) => string): Placed[] {
   // One marker per city on the main map; rallies in a region (the Bay Area) share one
   // marker, and so do two rallies entered for the same city.
   const groups = new Map<string, { rallies: MapRally[]; at: NonNullable<ReturnType<typeof locate>>[] }>();
@@ -93,7 +109,7 @@ function layout(rallies: MapRally[]): Placed[] {
   const markers: Marker[] = [...groups.entries()].map(([key, { rallies: rs, at }]) => {
     const x = at.reduce((s, p) => s + p.x, 0) / at.length;
     const y = at.reduce((s, p) => s + p.y, 0) / at.length;
-    return { key, label: rs[0].regionLabel ?? rs[0].city, x, y, rallies: rs, box: at[0].box };
+    return { key, label: (rs[0].regionLabel ?? rs[0].city) + suffix(rs), x, y, rallies: rs, box: at[0].box };
   });
   // Alaska and Hawaii dots are labelled beside the dot, inside their boxes.
   const mainland = markers.filter((m) => !m.box);
@@ -186,7 +202,7 @@ function zoomLayout(markers: Marker[], k: number): ZoomMarker[] {
   });
 }
 
-export default function RallyMap({ rallies, onOpenPoster, onSelectCity }: Props) {
+export default function RallyMap({ rallies, onOpenPoster, onSelectCity, photoCounts, onPickCity }: Props) {
   const [hover, setHover] = useState<string | null>(null);
   const [pinned, setPinned] = useState<string | null>(null);
   // Zoom: `focus` is the pointer position as a fraction of the map; the point under it
@@ -198,7 +214,10 @@ export default function RallyMap({ rallies, onOpenPoster, onSelectCity }: Props)
   const svgRef = useRef<SVGSVGElement>(null);
   const pointerOver = useRef(false);
 
-  const placed = useMemo(() => layout(rallies), [rallies]);
+  const photoMode = !!photoCounts;
+  const countOf = (city: string) => photoCounts?.[city] ?? 0;
+  const suffix = (rs: MapRally[]) => countSuffix(photoCounts, rs);
+  const placed = useMemo(() => layout(rallies, (rs) => countSuffix(photoCounts, rs)), [rallies, photoCounts]);
   const zoomed = useMemo(() => zoomLayout(placed, ZOOM), [placed]);
   const places = useMemo(() => rallyPlaces(rallies), [rallies]);
   // The Bay Area box shows the Bay Area rallies whose exact place is known.
@@ -299,17 +318,31 @@ export default function RallyMap({ rallies, onOpenPoster, onSelectCity }: Props)
     if (!pinned) setZoomTarget(1);
   }
 
+  // In photo mode a marker for one city with photos goes straight to them; anything
+  // else (several cities, or none yet) opens the popup.
+  function choose(key: string) {
+    const cities = photoMode ? citiesOf(findTarget(key)?.rallies ?? []) : [];
+    if (onPickCity && cities.length === 1 && countOf(cities[0]) > 0) {
+      setPinned(null);
+      setHover(null);
+      setZoomTarget(1);
+      onPickCity(cities[0]);
+      return;
+    }
+    setPinned((p) => (p === key ? null : key));
+  }
+
   const handlers = (key: string) => ({
     onMouseEnter: () => setHover(key),
     onMouseLeave: () => setHover((h) => (h === key ? null : h)),
     onClick: (e: React.MouseEvent) => {
       e.stopPropagation();
-      setPinned((p) => (p === key ? null : key));
+      choose(key);
     },
     onKeyDown: (e: React.KeyboardEvent) => {
       if (e.key === "Enter" || e.key === " ") {
         e.preventDefault();
-        setPinned((p) => (p === key ? null : key));
+        choose(key);
       }
     },
     tabIndex: 0,
@@ -376,7 +409,7 @@ export default function RallyMap({ rallies, onOpenPoster, onSelectCity }: Props)
             )}
 
             {placed.map((m) => (
-              <g key={m.key} className={styles.marker} {...handlers(m.key)} aria-label={`${m.label}: show poster`}>
+              <g key={m.key} className={styles.marker} {...handlers(m.key)} aria-label={`${m.label}: ${photoMode ? "show photos" : "show poster"}`}>
                 <circle cx={m.x} cy={m.y} r={px(HIT_R)} className={styles.hit} />
                 <circle cx={m.x} cy={m.y} r={px(activeKey === m.key ? DOT_R_ACTIVE : DOT_R)} className={styles.dot} />
                 {!namedByBox(m) && (
@@ -399,7 +432,7 @@ export default function RallyMap({ rallies, onOpenPoster, onSelectCity }: Props)
               {zoomed.map((m) => {
                 const on = activeKey === m.key;
                 return (
-                  <g key={m.key} className={styles.marker} {...handlers(m.key)} aria-label={`${m.label}: show poster`}>
+                  <g key={m.key} className={styles.marker} {...handlers(m.key)} aria-label={`${m.label}: ${photoMode ? "show photos" : "show poster"}`}>
                     <circle cx={m.x} cy={m.y} r={px(HIT_R)} className={styles.hit} />
                     <circle
                       cx={m.x}
@@ -447,7 +480,7 @@ export default function RallyMap({ rallies, onOpenPoster, onSelectCity }: Props)
                   const unit = bayBox.size / INSET.w / k;
                   const lbl = BAY_LABEL[r.slug] ?? BAY_DEFAULT;
                   return (
-                    <g key={r.slug} className={styles.marker} {...handlers(key)} aria-label={`${r.city}: show poster`}>
+                    <g key={r.slug} className={styles.marker} {...handlers(key)} aria-label={`${r.city}: ${photoMode ? "show photos" : "show poster"}`}>
                       <circle cx={x} cy={y} r={9 * unit} className={styles.hit} />
                       <circle
                         cx={x}
@@ -464,6 +497,7 @@ export default function RallyMap({ rallies, onOpenPoster, onSelectCity }: Props)
                         style={{ fontSize: 11 * unit, strokeWidth: 3 * unit }}
                       >
                         {r.city}
+                        {suffix([r])}
                       </text>
                     </g>
                   );
@@ -488,15 +522,31 @@ export default function RallyMap({ rallies, onOpenPoster, onSelectCity }: Props)
                 ×
               </button>
             )}
-            {active.rallies.some((r) => r.regionLabel === "Bay Area") && active.rallies.length > 1 && (
+            {!photoMode && active.rallies.some((r) => r.regionLabel === "Bay Area") && active.rallies.length > 1 && (
               <p className={styles.popupHint}>Tap a city in the Bay Area box / 点击湾区城市</p>
             )}
-            {active.rallies.map((r) => (
+            {photoMode &&
+              citiesOf(active.rallies).map((city) => {
+                const n = countOf(city);
+                return (
+                  <div key={city} className={styles.popupRally}>
+                    <strong>{city}</strong>
+                    {n > 0 ? (
+                      <button type="button" className={styles.popupMore} onClick={() => onPickCity?.(city)}>
+                        View {n} photo{n === 1 ? "" : "s"} / 查看照片 ↓
+                      </button>
+                    ) : (
+                      <span className={styles.popupVenue}>No photos yet / 还没有照片</span>
+                    )}
+                  </div>
+                );
+              })}
+            {!photoMode && active.rallies.map((r) => (
               <div key={r.slug} className={styles.popupRally}>
                 {r.posters.length > 0 ? (
                   <div className={styles.popupPosters}>
                     {r.posters.slice(0, 3).map((url, i) => (
-                      <button key={url} type="button" onClick={() => onOpenPoster(r.posters, i)} aria-label={`Open ${r.city} poster`}>
+                      <button key={url} type="button" onClick={() => onOpenPoster?.(r.posters, i)} aria-label={`Open ${r.city} poster`}>
                         {/* eslint-disable-next-line @next/next/no-img-element */}
                         <img src={url} alt={`${r.city} rally poster`} />
                       </button>

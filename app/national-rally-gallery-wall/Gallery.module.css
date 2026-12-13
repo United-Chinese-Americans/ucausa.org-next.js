@@ -268,6 +268,8 @@
   max-width: 1200px;
   margin: 0 auto;
   padding: 32px 12px 64px;
+  /* Clear the fixed header when the map jumps to a city's photos. */
+  scroll-margin-top: 88px;
 }
 
 .filters {
@@ -425,4 +427,16 @@
 
 .lbNext {
   right: 12px;
+}
+
+/* The photo map under the hero links: same map as /national-rally, counts in the labels. */
+.mapBlock {
+  max-width: 1000px;
+  margin: 32px auto 0;
+}
+
+.mapHint {
+  margin: 0 0 10px;
+  font-size: 0.9rem;
+  opacity: 0.8;
 }
