@@ -4,6 +4,7 @@ import { useState } from "react";
 import RallyMap, { type MapRally } from "./RallyMap";
 import RallyDirectory from "./RallyDirectory";
 import PosterLightbox from "./PosterLightbox";
+import LetterPdf from "./LetterPdf";
 import PressRelease from "./PressRelease";
 import ProgramFlow from "./ProgramFlow";
 import styles from "./NationalRally.module.css";
@@ -60,6 +61,7 @@ export default function NationalRallyClient({ rallies }: { rallies: CardRally[] 
           />
         </div>
       </section>
+      <LetterPdf />
       <PressRelease />
       <ProgramFlow />
       <section className={styles.mapSection}>
