@@ -6,8 +6,8 @@ import styles from "./Funeral.module.css";
 export const dynamic = "force-dynamic";
 
 const TITLE = "Jie Cai “Jacky” Liang Funeral";
-const COVER = "https://storage.googleapis.com/objects.ucausa.org/program/Funeral_poster1.png";
-const POSTER = "https://storage.googleapis.com/objects.ucausa.org/program/Jacky_Liang_Funeral.jpg";
+const COVER = "https://storage.googleapis.com/objects.ucausa.org/program/Jacky_Liang_Funeral.jpg";
+const POSTER = "https://storage.googleapis.com/objects.ucausa.org/program/Funeral_poster1.png";
 
 export const metadata: Metadata = {
   title: `${TITLE} | UCA`,
