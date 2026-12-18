@@ -6,11 +6,20 @@ import styles from "./Admin.module.css";
 
 const LINKS = [
   { href: "/admin/photos", label: "Photos" },
+  { href: "/admin/comments", label: "Comments" },
   { href: "/admin/rallies", label: "Rallies" },
   { href: "/admin/admins", label: "Admins" },
 ];
 
-export default function AdminNav({ email, pending }: { email: string; pending?: number }) {
+export default function AdminNav({
+  email,
+  pending,
+  pendingComments,
+}: {
+  email: string;
+  pending?: number;
+  pendingComments?: number;
+}) {
   const pathname = usePathname();
   const router = useRouter();
 
@@ -27,6 +36,7 @@ export default function AdminNav({ email, pending }: { email: string; pending?: 
           <Link key={l.href} href={l.href} className={pathname === l.href ? styles.navActive : styles.navLink}>
             {l.label}
             {l.href === "/admin/photos" && pending ? <span className={styles.badge}>{pending}</span> : null}
+            {l.href === "/admin/comments" && pendingComments ? <span className={styles.badge}>{pendingComments}</span> : null}
           </Link>
         ))}
       </div>

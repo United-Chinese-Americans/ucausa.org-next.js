@@ -4,6 +4,8 @@ export type Result<T> = { ok: true; value: T } | { ok: false; error: string };
 
 export const MAX_PHOTOS_PER_BATCH = 9;
 export const MAX_CAPTION = 200;
+export const MAX_COMMENT = 1000;
+export const MAX_COMMENT_NAME = 60;
 export const POSTER_TYPES = ["image/jpeg", "image/png", "image/webp"] as const;
 export type PosterType = (typeof POSTER_TYPES)[number];
 
@@ -29,6 +31,8 @@ export type RallySubmissionInput = {
   hasPoster: boolean;
   posterType?: PosterType;
 };
+
+export type CommentInput = { event: string; name: string; body: string };
 
 const fail = (error: string): { ok: false; error: string } => ({ ok: false, error });
 
@@ -261,4 +265,16 @@ export function parseRallyEdit(body: unknown): Result<RallyEditFields> {
       ...(fields as { [K in keyof typeof fields]: string | null }),
     },
   };
+}
+
+/** A visitor comment. `isEvent` says which event keys accept comments. */
+export function parseComment(body: unknown, isEvent: (v: unknown) => boolean): Result<CommentInput> {
+  if (!isObject(body) || body.honeypot) return fail("Invalid request");
+  if (!isEvent(body.event)) return fail("Unknown event");
+  const name = str(body.name, MAX_COMMENT_NAME);
+  if (name === null) return fail(`Name must be ${MAX_COMMENT_NAME} characters or fewer`);
+  const text = str(body.body, MAX_COMMENT);
+  if (text === null) return fail(`Comments must be ${MAX_COMMENT} characters or fewer`);
+  if (!text) return fail("Please write a comment");
+  return { ok: true, value: { event: body.event as string, name: name || "Anonymous", body: text } };
 }

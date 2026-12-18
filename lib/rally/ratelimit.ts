@@ -25,6 +25,7 @@ export const LIMITS = {
   photoBatch: { limit: 30, windowSec: 600 },
   photosPerDay: { limit: 500, windowSec: 86400 },
   submission: { limit: 10, windowSec: 3600 },
+  comment: { limit: 10, windowSec: 600 },
   login: { limit: 10, windowSec: 900 },
   /** Per account, whatever the IP, so rotating addresses can't brute-force a password. */
   loginPerEmail: { limit: 20, windowSec: 900 },

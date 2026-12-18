@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { dateBlock, formatRallyTime, mapsUrl } from "@/lib/rally/format";
-import { SIGN_UP_LABEL, SIGN_UP_URL } from "@/lib/rally/links";
+import { NATIONAL_COVER_URL, SIGN_UP_LABEL, SIGN_UP_URL } from "@/lib/rally/links";
 import { listPublishedRallies } from "@/lib/rally/rallies";
 import NationalRallyClient, { type CardRally } from "./NationalRallyClient";
 import SubmitRallyForm from "./SubmitRallyForm";
@@ -14,9 +14,6 @@ export const metadata: Metadata = {
   description:
     "Find a National Jacky Liang Day rally near you: cities, times, venues and official posters for the 12/12 nationwide commemoration.",
 };
-
-// Same file as the home page hero, so both show the latest national poster.
-const COVER = "/assets/jacky_liang_day_1212_405d5a97.webp";
 
 export default async function NationalRallyPage() {
   const rallies = await listPublishedRallies();
@@ -65,7 +62,7 @@ export default async function NationalRallyPage() {
           </div>
         </div>
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img className={styles.heroPoster} src={COVER} alt="12/12 National Jacky Liang Day poster" />
+        <img className={styles.heroPoster} src={NATIONAL_COVER_URL} alt="12/12 National Jacky Liang Day poster" />
       </section>
 
       <NationalRallyClient rallies={cards} />

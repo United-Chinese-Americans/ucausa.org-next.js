@@ -21,6 +21,7 @@ type NavItem = {
 };
 
 const NAV_ITEMS: NavItem[] = [
+  { label: "JIE CAI “JACKY” LIANG FUNERAL", href: "/jacky-liang-funeral", wrap: true },
   {
     label: "NATIONAL JACKY LIANG DAY",
     href: "/national-rally",
@@ -165,8 +166,8 @@ export default function Header() {
                 {item.label}
               </a>
             ) : (
-              <Link key={item.label} href={item.href}>
-                {item.label}
+              <Link key={item.label} href={item.href} className={cx(item.wrap && styles.navWrap)}>
+                {item.wrap ? <WrappedLabel label={item.label} /> : item.label}
               </Link>
             )
           )}

@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import styles from "./Home.module.css";
 import HeroPopup from "./HeroPopup";
+import { NATIONAL_COVER_URL } from "@/lib/rally/links";
 
 type Slide = {
   src: string;
@@ -19,7 +20,7 @@ type Slide = {
 
 const SLIDES: Slide[] = [
   {
-    src: "/assets/jacky_liang_day_1212_405d5a97.webp",
+    src: NATIONAL_COVER_URL,
     fit: "contain",
     showTitle: false,
     href: "/national-rally",

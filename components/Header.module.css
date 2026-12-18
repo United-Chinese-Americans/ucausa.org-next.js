@@ -59,6 +59,7 @@
 
 /* Long nav labels go onto two lines on narrower desktops so JOIN US / DONATE stay on screen. */
 @media (min-width: 993px) and (max-width: 1400px) {
+  .mainNav > a.navWrap,
   .dropdown > a.navWrap {
     text-align: center;
     line-height: 1.2;
@@ -76,6 +77,7 @@
 
 /* In the phone menu, let it wrap clear of the dropdown arrow. */
 @media (max-width: 992px) {
+  .mainNav > a.navWrap,
   .dropdown > a.navWrap {
     white-space: normal;
     padding-right: 24px;

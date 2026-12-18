@@ -478,3 +478,73 @@
   margin-bottom: 12px;
   align-items: center;
 }
+
+/* Comment moderation */
+.commentList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.commentCard {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  background: #fff;
+  border-radius: 12px;
+  padding: 14px 16px;
+  border: 2px solid transparent;
+}
+
+.commentCheck {
+  width: 18px;
+  height: 18px;
+  margin-top: 3px;
+  flex-shrink: 0;
+}
+
+.commentMain {
+  flex: 1;
+  min-width: 0;
+}
+
+.commentMeta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  align-items: baseline;
+  font-size: 0.9rem;
+  color: #667;
+}
+
+.commentMeta strong {
+  color: #011338;
+  font-size: 1rem;
+}
+
+.commentBody {
+  margin: 6px 0 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  line-height: 1.5;
+}
+
+.commentActions {
+  display: flex;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+@media (max-width: 640px) {
+  .commentCard {
+    flex-wrap: wrap;
+  }
+
+  .commentActions {
+    width: 100%;
+    justify-content: flex-end;
+  }
+}
