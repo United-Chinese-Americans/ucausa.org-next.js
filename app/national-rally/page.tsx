@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { dateBlock, formatRallyTime, mapsUrl } from "@/lib/rally/format";
 import { NATIONAL_COVER_URL, SIGN_UP_LABEL, SIGN_UP_URL } from "@/lib/rally/links";
+import { posterDownloadHref } from "@/lib/rally/poster-download";
 import { listPublishedRallies } from "@/lib/rally/rallies";
 import NationalRallyClient, { type CardRally } from "./NationalRallyClient";
 import SubmitRallyForm from "./SubmitRallyForm";
@@ -59,6 +60,9 @@ export default async function NationalRallyPage() {
             <Link href="/national-rally-gallery-wall" className={styles.btnGhost}>
               Upload rally photos / 上传照片
             </Link>
+            <a href={posterDownloadHref(NATIONAL_COVER_URL)} download className={styles.btnGhost}>
+              Download poster / 下载海报
+            </a>
           </div>
         </div>
         {/* eslint-disable-next-line @next/next/no-img-element */}

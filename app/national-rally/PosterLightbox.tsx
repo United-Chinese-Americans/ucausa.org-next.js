@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
+import { posterDownloadHref } from "@/lib/rally/poster-download";
 import styles from "./NationalRally.module.css";
 
 type Props = {
@@ -10,29 +11,8 @@ type Props = {
   onClose: () => void;
 };
 
-/** Downloads a poster as a file; falls back to opening it when the browser blocks the fetch. */
-async function download(url: string) {
-  const name = decodeURIComponent(url.split("/").pop() ?? "poster.jpg");
-  try {
-    const res = await fetch(url);
-    if (!res.ok) throw new Error();
-    const blob = await res.blob();
-    const href = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = href;
-    a.download = name;
-    document.body.appendChild(a);
-    a.click();
-    a.remove();
-    setTimeout(() => URL.revokeObjectURL(href), 1000);
-  } catch {
-    window.open(url, "_blank", "noopener");
-  }
-}
-
 export default function PosterLightbox({ urls, index, onIndex, onClose }: Props) {
   const count = urls.length;
-  const [saving, setSaving] = useState(false);
 
   useEffect(() => {
     const prev = document.body.style.overflow;
@@ -59,18 +39,10 @@ export default function PosterLightbox({ urls, index, onIndex, onClose }: Props)
         ) : (
           <span />
         )}
-        <button
-          type="button"
-          className={styles.btnPrimary}
-          disabled={saving}
-          onClick={async () => {
-            setSaving(true);
-            await download(urls[index]);
-            setSaving(false);
-          }}
-        >
+        {/* A plain link to a same-origin attachment works in every browser, Safari and iOS included. */}
+        <a className={styles.btnPrimary} href={posterDownloadHref(urls[index])} download>
           <span className="material-symbols-outlined" aria-hidden>download</span> Download / 下载海报
-        </button>
+        </a>
         <button type="button" className={styles.lbClose} onClick={onClose} aria-label="Close">
           ×
         </button>
