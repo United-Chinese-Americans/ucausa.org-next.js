@@ -177,9 +177,14 @@ export default function Header() {
         <Link href="/join" className={styles.joinBtn}>
           JOIN US
         </Link>
-        <Link href="/donate" className={styles.donateBtn}>
+        <a
+          href="https://www.zeffy.com/en-US/donation-form/donate-to-change-lives-8081"
+          target="_blank"
+          rel="noopener noreferrer"
+          className={styles.donateBtn}
+        >
           DONATE TODAY
-        </Link>
+        </a>
       </div>
       <div
         className={cx(styles.hamburger, mobileOpen && styles.active)}
