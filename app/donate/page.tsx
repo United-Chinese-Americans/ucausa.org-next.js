@@ -11,23 +11,25 @@ export default function DonatePage() {
         <div className={styles.heroContent}>
           <h1>UCA 2026-2027 Fundraising</h1>
           <p>For PayPal, Credit or Debit Card Payment ONLY</p>
-          <a
-            href="https://www.zeffy.com/en-US/donation-form/donate-to-change-lives-8081"
-            target="_blank"
-            rel="noopener noreferrer"
-            className={styles.heroBtn}
-          >
-            Donate Here
-          </a>
-          <a
-            href={SPONSORSHIP_KIT_PDF}
-            target="_blank"
-            rel="noopener noreferrer"
-            download
-            className={styles.heroBtn}
-          >
-            Sponsorship Kit
-          </a>
+          <div className={styles.heroActions}>
+            <a
+              href="https://www.zeffy.com/en-US/donation-form/donate-to-change-lives-8081"
+              target="_blank"
+              rel="noopener noreferrer"
+              className={styles.heroBtn}
+            >
+              Donate Here
+            </a>
+            <a
+              href={SPONSORSHIP_KIT_PDF}
+              target="_blank"
+              rel="noopener noreferrer"
+              download
+              className={styles.heroBtn}
+            >
+              Sponsorship Kit
+            </a>
+          </div>
         </div>
       </section>
 
@@ -101,9 +103,9 @@ export default function DonatePage() {
               <p className={styles.address}>
                 United Chinese Americans
                 <br />
-                1050 Connecticut Ave NW #65303
+                UCA, 1025 Connecticut Avenue NW, Suite 600
                 <br />
-                Washington DC 20035
+                Washington, DC 20036
               </p>
               <p>Please write your email on the memo line of your check.</p>
             </div>
